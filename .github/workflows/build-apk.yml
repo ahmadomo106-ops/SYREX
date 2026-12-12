@@ -20,6 +20,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
+      - name: Restore signing key
+        env:
+          KEY: ${{ secrets.KHAYT_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEY" ]; then echo "::error::Secret KHAYT_KEYSTORE_B64 is missing"; exit 1; fi
+          echo "$KEY" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/khayt.keystore"
+          echo "KHAYT_KEYSTORE=$RUNNER_TEMP/khayt.keystore" >> "$GITHUB_ENV"
       - run: gradle assembleDebug --no-daemon
       - run: cp app/build/outputs/apk/debug/app-debug.apk khayt.apk
       - uses: softprops/action-gh-release@v2

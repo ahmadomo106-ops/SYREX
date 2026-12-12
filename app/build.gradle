@@ -10,8 +10,20 @@ android {
         applicationId "com.khayt.game"
         minSdk 21
         targetSdk 34
-        versionCode 2
-        versionName "2.0"
+        versionCode 100 + (System.getenv("GITHUB_RUN_NUMBER") ?: "0").toInteger()
+        versionName "2.1"
+    }
+
+    // مفتاح ثابت (من GitHub Secrets) حتى تتثبّت النسخ الجديدة فوق القديمة
+    signingConfigs {
+        debug {
+            if (System.getenv('KHAYT_KEYSTORE')) {
+                storeFile file(System.getenv('KHAYT_KEYSTORE'))
+                storePassword 'khayt-release'
+                keyAlias 'khayt'
+                keyPassword 'khayt-release'
+            }
+        }
     }
 
     buildTypes {
