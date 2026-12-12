@@ -1,368 +1,97 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#070a12">
-<title>SYREX</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>خيط الحقيقة</title>
 <style>
-:root{
-  --bg:#070a12; --panel:#0f1524; --panel2:#151d33; --line:#222c48;
-  --cyan:#22e6ff; --violet:#8b5cf6; --gold:#ffd166; --text:#e8ecf8; --dim:#8a94b3;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,sans-serif;overflow:hidden}
-body{background:radial-gradient(1200px 600px at 50% -10%,#16204a 0%,var(--bg) 60%)}
-#app{position:fixed;inset:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding:16px 16px 20px;overflow-y:auto}
-.screen.active{display:flex;animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
-/* Home */
-#home{justify-content:center;gap:14px;text-align:center}
-.logo{font-size:clamp(48px,16vw,84px);font-weight:900;letter-spacing:.14em;margin-right:-.14em;
-  background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 18px rgba(34,230,255,.35));direction:ltr}
-.tag{color:var(--dim);font-size:15px;margin-bottom:6px}
-.demo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:168px;margin:8px 0 14px;direction:ltr}
-.demo i{aspect-ratio:1;border-radius:10px;background:var(--panel2);border:1px solid var(--line);transition:all .5s}
-.demo i.on{background:radial-gradient(circle at 35% 30%,#b8f7ff,var(--cyan) 55%,#0aa6c4);box-shadow:0 0 16px rgba(34,230,255,.7);border-color:transparent}
-.btn{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:17px;font-weight:700;
-  padding:14px 22px;border-radius:16px;width:min(300px,86vw);cursor:pointer;transition:transform .08s,filter .15s}
-.btn:active{transform:scale(.97)}
-.btn.primary{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#04101a;border:0;font-size:19px;box-shadow:0 8px 28px rgba(80,120,255,.35)}
-.btn.ghost{background:transparent}
-.btn.small{width:auto;padding:10px 16px;font-size:15px;border-radius:14px}
-
-/* Bars */
-.bar{width:100%;max-width:520px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.bar h2{margin:0;font-size:19px;flex:1;text-align:center}
-.ibtn{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);width:44px;height:44px;border-radius:14px;font-size:20px;cursor:pointer}
-.ibtn:active{transform:scale(.94)}
-
-/* Levels */
-#levelGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%;max-width:520px;padding-bottom:10px}
-.lv{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);
-  font:inherit;font-weight:800;font-size:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;position:relative}
-.lv small{font-size:10px;color:var(--gold);letter-spacing:1px;height:12px;direction:ltr}
-.lv.done{border-color:rgba(34,230,255,.45);background:linear-gradient(180deg,#112238,var(--panel))}
-.lv.cur{border-color:var(--cyan);box-shadow:0 0 14px rgba(34,230,255,.45)}
-.lv.lock{opacity:.35;cursor:default}
-.total{color:var(--dim);font-size:14px;margin:2px 0 12px}
-
-/* Game */
-#game{gap:12px}
-.stats{display:flex;gap:10px;width:100%;max-width:520px}
-.stat{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 6px;text-align:center}
-.stat b{display:block;font-size:22px;direction:ltr}
-.stat span{font-size:12px;color:var(--dim)}
-.rule{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:13px;max-width:520px;text-align:right}
-.mini{display:grid;grid-template-columns:repeat(3,10px);gap:2px;direction:ltr;flex:none}
-.mini i{width:10px;height:10px;border-radius:3px;background:var(--panel2);border:1px solid var(--line)}
-.mini i.f{background:var(--cyan);border-color:var(--cyan)}
-#boardWrap{flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:0}
-#board{display:grid;gap:8px;direction:ltr;width:min(92vw,52vh,480px);aspect-ratio:1}
-.cell{appearance:none;border:1px solid var(--line);background:var(--panel2);border-radius:14%;padding:0;cursor:pointer;
-  transition:background .18s,box-shadow .18s,transform .08s}
-.cell:active{transform:scale(.93)}
-.cell.on{background:radial-gradient(circle at 35% 30%,#c6f9ff,var(--cyan) 55%,#0aa6c4);box-shadow:0 0 18px rgba(34,230,255,.7);border-color:transparent}
-.cell.hint{outline:3px solid var(--gold);outline-offset:2px;animation:pulse .5s ease 3}
-@keyframes pulse{50%{transform:scale(1.08)}}
-.actions{display:flex;gap:10px;width:100%;max-width:520px;justify-content:center}
-.actions .btn{flex:1;width:auto;padding:12px 8px;font-size:15px}
-
-/* Modal */
-.modal{position:fixed;inset:0;background:rgba(3,5,12,.78);display:none;align-items:center;justify-content:center;padding:20px;z-index:10;backdrop-filter:blur(4px)}
-.modal.show{display:flex}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px 20px;width:min(380px,100%);text-align:center;animation:fade .25s ease;max-height:90vh;overflow:auto}
-.card h3{margin:0 0 6px;font-size:24px}
-.card p{color:var(--dim);margin:6px 0 14px;line-height:1.7;font-size:15px}
-.stars{font-size:44px;letter-spacing:6px;color:var(--gold);margin:6px 0 10px;direction:ltr;text-shadow:0 0 18px rgba(255,209,102,.5)}
-.stars .off{color:#3a4262;text-shadow:none}
-.card .btn{width:100%;margin-top:8px}
-.card ol{text-align:right;color:var(--dim);line-height:1.9;padding-right:20px;margin:8px 0 14px;font-size:15px}
-</style>
-</head>
-<body>
-<div id="app">
-
-  <section id="home" class="screen active">
-    <div class="logo">SYREX</div>
-    <div class="tag">لعبة حل الألغاز · ٥٠ مرحلة</div>
-    <div class="demo" id="demo"></div>
-    <button class="btn primary" id="playBtn">▶ العب</button>
-    <button class="btn" id="levelsBtn">المراحل</button>
-    <button class="btn ghost" id="howBtn">كيف ألعب؟</button>
-  </section>
-
-  <section id="levels" class="screen">
-    <div class="bar">
-      <button class="ibtn" id="lvBack" aria-label="رجوع">➜</button>
-      <h2>المراحل</h2>
-      <span style="width:44px"></span>
-    </div>
-    <div class="total" id="totalStars"></div>
-    <div id="levelGrid"></div>
-  </section>
-
-  <section id="game" class="screen">
-    <div class="bar">
-      <button class="ibtn" id="gBack" aria-label="رجوع">➜</button>
-      <h2 id="gTitle">المرحلة 1</h2>
-      <button class="ibtn" id="sndBtn" aria-label="الصوت">🔊</button>
-    </div>
-    <div class="stats">
-      <div class="stat"><b id="moves">0</b><span>الحركات</span></div>
-      <div class="stat"><b id="par">0</b><span>الهدف</span></div>
-    </div>
-    <div class="rule"><div class="mini" id="mini"></div><div id="ruleTxt"></div></div>
-    <div id="boardWrap"><div id="board"></div></div>
-    <div class="actions">
-      <button class="btn" id="undoBtn">↶ تراجع</button>
-      <button class="btn" id="hintBtn">💡 تلميح</button>
-      <button class="btn" id="resetBtn">⟳ إعادة</button>
-    </div>
-  </section>
-
-</div>
-
-<div class="modal" id="modal"><div class="card" id="card"></div></div>
-
-<script>
-(function(){
-'use strict';
-var TOTAL = 50;
-
-//CORE-START
-function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-
-// إعدادات كل مرحلة: حجم الشبكة ونمط القلب
-function cfg(l){
-  if(l<=5)  return {n:3,p:'plus'};
-  if(l<=12) return {n:4,p:'plus'};
-  if(l<=20) return {n:5,p:'plus'};
-  if(l<=28) return {n:5,p:'x'};
-  if(l<=35) return {n:6,p:'x'};
-  if(l<=42) return {n:5,p:'ring'};
-  return {n:6,p:'ring'};
-}
-
-// الخلايا التي تنقلب عند لمس الخلية i
-function effect(n,p,i){
-  var r=Math.floor(i/n), c=i%n, out=[];
-  function add(rr,cc){ if(rr>=0&&rr<n&&cc>=0&&cc<n) out.push(rr*n+cc); }
-  if(p==='plus'){ add(r,c);add(r-1,c);add(r+1,c);add(r,c-1);add(r,c+1); }
-  else if(p==='x'){ add(r,c);add(r-1,c-1);add(r-1,c+1);add(r+1,c-1);add(r+1,c+1); }
-  else { for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++)add(r+dr,c+dc); }
-  return out;
-}
-
-// توليد مرحلة بضمان قابلية الحل: نبدأ من لوحة مطفأة ونطبّق لمسات معروفة (S)
-function makeLevel(l){
-  var o=cfg(l), n=o.n, p=o.p, N=n*n, rng=mulberry32(l*7919+101);
-  var k=Math.min(Math.floor(N*0.6),2+Math.floor(l/2));
-  for(var attempt=0;attempt<60;attempt++){
-    var idx=[];for(var q=0;q<N;q++)idx.push(q);
-    for(var i=N-1;i>0;i--){var j=Math.floor(rng()*(i+1));var t=idx[i];idx[i]=idx[j];idx[j]=t;}
-    var S=new Array(N).fill(0), board=new Array(N).fill(0);
-    for(var a=0;a<k;a++){
-      var c=idx[a]; S[c]=1;
-      var e=effect(n,p,c); for(var x=0;x<e.length;x++) board[e[x]]^=1;
-    }
-    if(board.some(function(v){return v;})) return {n:n,p:p,N:N,S:S,board:board,par:k};
-  }
-  var S2=new Array(N).fill(0), b2=new Array(N).fill(0); S2[0]=1;
-  effect(n,p,0).forEach(function(t){b2[t]^=1;});
-  return {n:n,p:p,N:N,S:S2,board:b2,par:1};
-}
-//CORE-END
-
-var $=function(s){return document.querySelector(s);};
-
-/* ---------- الحفظ ---------- */
-var save={stars:[],sound:true};
-for(var z=0;z<TOTAL;z++)save.stars.push(0);
-try{var raw=localStorage.getItem('syrex_v1');if(raw){var s=JSON.parse(raw);if(s&&Array.isArray(s.stars)){save.stars=s.stars.slice(0,TOTAL);while(save.stars.length<TOTAL)save.stars.push(0);save.sound=s.sound!==false;}}}catch(e){}
-function persist(){try{localStorage.setItem('syrex_v1',JSON.stringify(save));}catch(e){}}
-function maxUnlocked(){var m=1;for(var i=0;i<TOTAL;i++){if(save.stars[i]>0)m=Math.max(m,i+2);}return Math.min(m,TOTAL);}
-function totalStars(){return save.stars.reduce(function(a,b){return a+b;},0);}
-
-/* ---------- الشاشات ---------- */
-function show(id){
-  document.querySelectorAll('.screen').forEach(function(e){e.classList.remove('active');});
-  $('#'+id).classList.add('active');
-}
-
-/* ---------- الصوت والاهتزاز ---------- */
-var actx=null;
-function beep(f,d,type){
-  if(!save.sound)return;
-  try{
-    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
-    var o=actx.createOscillator(),g=actx.createGain();
-    o.type=type||'sine';o.frequency.value=f;g.gain.value=.06;
-    o.connect(g);g.connect(actx.destination);
-    o.start();g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d);o.stop(actx.currentTime+d);
-  }catch(e){}
-}
-function buzz(ms){try{if(save.sound&&navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
-function updSnd(){$('#sndBtn').textContent=save.sound?'🔊':'🔇';}
-
-/* ---------- الشاشة الرئيسية (زخرفة) ---------- */
-(function(){
-  var d=$('#demo');
-  for(var i=0;i<16;i++){d.appendChild(document.createElement('i'));}
-  var cells=d.children;
-  function tick(){
-    for(var i=0;i<16;i++)cells[i].classList.toggle('on',Math.random()<.35);
-  }
-  tick();setInterval(tick,900);
-})();
-
-/* ---------- قائمة المراحل ---------- */
-function renderLevels(){
-  var g=$('#levelGrid');g.innerHTML='';
-  var mu=maxUnlocked();
-  for(var l=1;l<=TOTAL;l++){
-    (function(l){
-      var b=document.createElement('button');
-      var st=save.stars[l-1],locked=l>mu;
-      b.className='lv'+(st>0?' done':'')+(l===mu&&st===0?' cur':'')+(locked?' lock':'');
-      b.innerHTML=locked?'🔒':('<span>'+l+'</span><small>'+(st>0?'★'.repeat(st):'')+'</small>');
-      if(!locked)b.onclick=function(){startLevel(l);};
-      g.appendChild(b);
-    })(l);
-  }
-  $('#totalStars').textContent='⭐ '+totalStars()+' / '+(TOTAL*3);
-}
-
-/* ---------- اللعب ---------- */
-var G=null;
-var RULES={
-  plus:'اللمسة تقلب الخلية والخلايا المجاورة لها (أعلى، أسفل، يمين، يسار).',
-  x:'اللمسة تقلب الخلية والخلايا القطرية الأربع حولها.',
-  ring:'اللمسة تقلب الخلية والخلايا الثماني المحيطة بها.'
-};
-function renderMini(p){
-  var m=$('#mini');m.innerHTML='';
-  var fl=effect(3,p,4);
-  for(var i=0;i<9;i++){var e=document.createElement('i');if(fl.indexOf(i)>=0)e.className='f';m.appendChild(e);}
-}
-function startLevel(l){
-  var L=makeLevel(l);
-  G={level:l,n:L.n,p:L.p,N:L.N,S:L.S,start:L.board.slice(),board:L.board.slice(),
-     U:new Array(L.N).fill(0),hist:[],moves:0,par:L.par,hints:0,done:false};
-  $('#gTitle').textContent='المرحلة '+l;
-  $('#par').textContent=G.par;
-  $('#ruleTxt').textContent=RULES[G.p]+' أطفئ كل الأضواء.';
-  renderMini(G.p);
-  var b=$('#board');b.innerHTML='';
-  b.style.gridTemplateColumns='repeat('+G.n+',1fr)';
-  for(var i=0;i<G.N;i++){
-    (function(i){
-      var c=document.createElement('button');c.className='cell';c.setAttribute('aria-label','خلية '+(i+1));
-      c.onclick=function(){press(i,true);};
-      b.appendChild(c);
-    })(i);
-  }
-  paint();updSnd();show('game');
-}
-function paint(){
-  var cs=$('#board').children;
-  for(var i=0;i<G.N;i++)cs[i].classList.toggle('on',!!G.board[i]);
-  $('#moves').textContent=G.moves;
-}
-function flip(i){
-  effect(G.n,G.p,i).forEach(function(t){G.board[t]^=1;});
-  G.U[i]^=1;
-}
-function press(i,record){
-  if(G.done)return;
-  flip(i);
-  if(record){G.hist.push(i);G.moves++;}
-  paint();beep(420+Math.random()*120,.08);buzz(12);
-  if(!G.board.some(function(v){return v;}))win();
-}
-function undo(){
-  if(G.done||!G.hist.length)return;
-  var i=G.hist.pop();flip(i);G.moves--;paint();beep(300,.06);
-}
-function reset(){
-  if(G.done)return;
-  G.board=G.start.slice();G.U=new Array(G.N).fill(0);G.hist=[];G.moves=0;paint();beep(260,.1);
-}
-function hint(){
-  if(G.done)return;
-  var R=[];
-  for(var i=0;i<G.N;i++)if(G.S[i]^G.U[i])R.push(i);
-  if(!R.length)return;
-  var pick=R[Math.floor(Math.random()*R.length)];
-  G.hints++;
-  var c=$('#board').children[pick];
-  c.classList.add('hint');setTimeout(function(){c.classList.remove('hint');},1600);
-  beep(700,.12,'triangle');
-}
-function calcStars(){
-  var s=G.moves<=G.par?3:(G.moves<=G.par+Math.ceil(G.par*.5)+1?2:1);
-  if(G.hints>0)s=Math.max(1,s-1);
-  return s;
-}
-function win(){
-  G.done=true;
-  var st=calcStars();
-  if(st>save.stars[G.level-1])save.stars[G.level-1]=st;
-  persist();
-  beep(523,.15);setTimeout(function(){beep(659,.15);},140);setTimeout(function(){beep(784,.25);},280);
-  buzz(60);
-  var last=G.level>=TOTAL;
-  var starsHtml='';for(var i=1;i<=3;i++)starsHtml+=i<=st?'★':'<span class="off">★</span>';
-  var h='<h3>'+(last?'🏆 أنهيت كل المراحل!':'أحسنت!')+'</h3>'
-       +'<div class="stars">'+starsHtml+'</div>'
-       +'<p>أنهيت المرحلة '+G.level+' في '+G.moves+' حركة'+(G.hints?' (مع '+G.hints+' تلميح)':'')+'.'
-       +(last?'<br>مجموع نجومك: '+totalStars()+' من '+(TOTAL*3)+'.':'')+'</p>';
-  if(!last)h+='<button class="btn primary" id="mNext">المرحلة التالية ▶</button>';
-  h+='<button class="btn" id="mAgain">أعد المحاولة</button><button class="btn ghost" id="mMenu">المراحل</button>';
-  openModal(h);
-  if(!last)$('#mNext').onclick=function(){closeModal();startLevel(G.level+1);};
-  $('#mAgain').onclick=function(){closeModal();startLevel(G.level);};
-  $('#mMenu').onclick=function(){closeModal();renderLevels();show('levels');};
-}
-
-/* ---------- النوافذ ---------- */
-function openModal(html){$('#card').innerHTML=html;$('#modal').classList.add('show');}
-function closeModal(){$('#modal').classList.remove('show');}
-function how(){
-  openModal('<h3>كيف ألعب؟</h3><ol>'
-   +'<li>الهدف: إطفاء كل الخلايا المضيئة.</li>'
-   +'<li>عند لمس خلية تنقلب حالتها وحالة خلايا أخرى حسب نمط المرحلة (يظهر الشكل أعلى اللوحة).</li>'
-   +'<li>كل مرحلة لها حل مضمون. الحركات الأقل تعني نجومًا أكثر.</li>'
-   +'<li>زر التلميح يدلك على لمسة صحيحة، لكنه يخصم نجمة.</li>'
-   +'<li>تفتح المرحلة التالية بعد إنهاء السابقة.</li></ol>'
-   +'<button class="btn primary" id="hOk">فهمت</button>');
-  $('#hOk').onclick=closeModal;
-}
-
-/* ---------- الأزرار ---------- */
-$('#playBtn').onclick=function(){startLevel(maxUnlocked());};
-$('#levelsBtn').onclick=function(){renderLevels();show('levels');};
-$('#howBtn').onclick=how;
-$('#lvBack').onclick=function(){show('home');};
-$('#gBack').onclick=function(){renderLevels();show('levels');};
-$('#undoBtn').onclick=undo;
-$('#hintBtn').onclick=hint;
-$('#resetBtn').onclick=reset;
-$('#sndBtn').onclick=function(){save.sound=!save.sound;persist();updSnd();};
-$('#modal').addEventListener('click',function(e){if(e.target===this&&!(G&&G.done&&$('#game').classList.contains('active')))closeModal();});
-
-// زر الرجوع في أندرويد
-window.syrexBack=function(){
-  if($('#modal').classList.contains('show')){ if(!(G&&G.done&&$('#game').classList.contains('active'))){closeModal();} return true; }
-  if($('#game').classList.contains('active')){renderLevels();show('levels');return true;}
-  if($('#levels').classList.contains('active')){show('home');return true;}
-  return false;
-};
-})();
-</script>
-</body>
-</html>
+:root{--bg:#f6ead3;--card:#fffaf0;--ink:#3a2a1a;--acc:#c2571f;--line:#e2cda6}
+body.dark{--bg:#0f1217;--card:#1a1f28;--ink:#e8e4da;--acc:#d4a73c;--line:#333c4b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Naskh Arabic",sans-serif;line-height:1.8}
+main{max-width:520px;margin:auto;padding:16px}
+h1{text-align:center;font-size:2rem;margin:24px 0 4px;color:var(--acc)}h2{font-size:1.25rem;margin:10px 0}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;width:100%;margin:5px 0;text-align:right;cursor:pointer}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff;text-align:center;font-weight:bold}
+button.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}button:disabled{opacity:.45}
+.scene{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.scene button{font-size:2.4rem;text-align:center;aspect-ratio:1;margin:0}
+.note{text-align:center;opacity:.75}
+</style></head><body><main id="app"></main><script>
+// كل قضية: t العنوان، s القصة، p المشتبهين [الاسم، الإفادة]، e الأدلة [رمز، نص]، k رقم المجرم، v رقم الدليل الفاضح، h تلميح، x الحل
+const C=(t,s,p,e,k,v,h,x)=>({t,s,p,e,k,v,h,x});
+const L=[{n:"🏘️ حارة شعبية",d:0,cases:[
+C("مصاري الدكان","انسرقت غلّة دكان أبو سمير الساعة 9 بالليل.",
+[["رامي","من الساعة 8 وأنا بالبيت، ما طلعت أبداً."],["هالة","مرقت الساعة 7 اشتريت خبز ورجعت."],["فادي","كنت بالقهوة لنص الليل."]],
+[["🌧️","الجيران: المطر بلّش الساعة 8 ونص، وقبلها كانت صحو."],["🧥","جاكيت رامي ورا باب بيته مبلول عالآخر."],["☂️","شمسية هالة منسية عند باب الدكان، وناشفة."],["🧾","فاتورة القهوة باسم فادي الساعة 11."]],0,1,
+"مين تبلّل وهو عم يقول إنو ما طلع؟","رامي قال ما طلع من الساعة 8، والمطر بلّش 8 ونص، وجاكيته مبلول."),
+C("صينية الكنافة","اختفت كنافة أم عبدو من المطبخ. الكهربا كانت مقطوعة من 9 لـ 10 بالليل.",
+[["مازن","من 9 لـ 10 كنت بالصالون عم اقرا الجريدة."],["سوسو","كنت نايمة من بكير."],["خالو جميل","كنت عالبرندة عم أرجّل."]],
+[["🕯️","الشموع كلها جديدة ما انولعت، واللدّات فاضية من مبارح."],["💨","الأركيلة عالبرندة لسا دافية."],["🛏️","تخت سوسو مفروش وعليه دبدوبها."],["🍯","قطرة قطر على مسكة باب المطبخ."]],0,0,
+"شو لازمك لتقرا بالعتمة؟","ما في كهربا ولا شمع ولا لدّات، فمازن ما كان فيه يقرا."),
+C("شباك أبو فهد","طابة كسرت شباك أبو فهد العصر.",
+[["تيم","طابتي مفشوشة من أسبوع وما لعبت فيها أبداً."],["كرم","كنت عند الحلاق."],["جود","كنت عم ادرس عند ستّي."]],
+[["💈","شعر كرم محلوق جديد، والحلاق بيأكد."],["🧾","وصل من محل الرياضة: تيم نفخ طابته اليوم الضهر."],["📚","دفتر جود مليان حل بخط اليوم."],["🪟","الزجاج المكسور جوّا الغرفة."]],0,1,
+"دوّر على شي تاريخه اليوم بيخص الطابة.","تيم قال طابته مفشوشة، بس نفخها اليوم الضهر."),
+C("بسكليت الزقاق","انسرق بسكليت من آخر الزقاق. الزقاق انصبّ بيتون اليوم الصبح.",
+[["وسيم","كنت بالشغل طول النهار."],["سامر","اليوم ما مرقت من الزقاق نهائياً."],["عمر","مرقت الصبح قبل الصبّة وما رجعت."]],
+[["👟","بوط سامر عليه بيتون طري."],["🕘","دفتر دوام وسيم: داوم من 8 لـ 6."],["🧱","العامل: ما في صبّة بالحارة كلها غير هالزقاق."],["🔗","جنزير البسكليت مقصوص بمقص حديد."]],1,0,
+"البيتون ما بيكذب.","الصبّة الوحيدة بالزقاق، وبوط سامر عليه بيتون طري، يعني مرق من هنيك."),
+C("مونة المكدوس","اختفى قطرميز المكدوس من سقيفة أم رياض مبارح المسا، يوم الخميس.",
+[["لينا","مبارح المسا كنت بعرس بنت خالتي."],["أبو نزار","كنت بصلاة العشا وبعدها عند الفرّان."],["هدى","كنت عم خيّط فستان لزبونة."]],
+[["👗","فستان الزبونة خالص ومكوي عند هدى."],["💌","كرت العرس على براد لينا: الخميس الجاي."],["🍞","الفرّان: أبو نزار أخد ربطتين بعد العشا."],["🫒","نقطة زيت على درج البناية."]],0,1,
+"اقرا التواريخ منيح.","العرس الخميس الجاي، يعني لينا ما كانت بعرس مبارح.")]},
+{n:"🕵️ ملف غامض",d:1,cases:[
+C("اللوحة المختفية","اختفت لوحة ثمينة من قصر آل الشامي ليلاً.",
+[["الحارس نبيل","كسر اللص النافذة من الخارج ودخل، وأنا في البوابة."],["الوريثة ديما","كنت في غرفتي ولم أسمع شيئاً."],["المرمّم سليم","غادرت القصر قبل الغروب."]],
+[["🪟","شظايا الزجاج كلها في الحديقة، خارج النافذة."],["🎧","سماعات ديما بجانب سريرها."],["🚕","إيصال سيارة أجرة لسليم قبل الغروب."],["🖼️","الإطار فارغ والقماش مقصوص بعناية."]],0,0,
+"في أي اتجاه يتطاير الزجاج المكسور؟","الزجاج في الخارج، إذن كُسرت النافذة من الداخل، ورواية الحارس مختلقة."),
+C("قطار الحادية عشرة","سُرقت وثائق من مكتب المحامي في العاشرة ليلاً.",
+[["مروان","وصلت المدينة بقطار الحادية عشرة، أي بعد السرقة."],["سلمى","كنت في المشفى بمناوبة ليلية."],["جاد","كنت أشاهد المباراة في المقهى."]],
+[["🏥","سجل المناوبة موقّع من سلمى ورئيسة القسم."],["📺","النادل: جاد لم يغادر طاولته."],["📰","لوحة المحطة: أُلغي قطار الحادية عشرة الليلة لعطل."],["🗄️","الخزانة فُتحت دون كسر."]],0,2,
+"تحقّق من المواصلات.","القطار الذي ادعى مروان وصوله به أُلغي أصلاً."),
+C("فنجان المختبر","وُجد الكيميائي د. فؤاد مسموماً في مختبره. لم تعلن الشرطة أي تفاصيل.",
+[["المساعدة رنا","لم أدخل المختبر اليوم."],["الشريك كمال","لم أدخل المختبر اليوم، ولا علاقة لي بذلك الفنجان المكسور."],["الأخ باسل","كنت مسافراً ورجعت صباحاً."]],
+[["📋","محضر الشرطة: خبر الفنجان المكسور لم يُبلّغ لأحد."],["🎫","تذكرة سفر باسل بتاريخ الأمس ذهاباً واليوم إياباً."],["🧤","قفازات رنا جافة وغير مستعملة."],["☕","فنجان مكسور خلف باب المختبر المغلق."]],1,0,
+"من يعرف أكثر مما ينبغي؟","ذكر كمال الفنجان المكسور دون أن يخبره أحد، وهو ينفي دخوله المختبر."),
+C("صورة الظهيرة","احترق مستودع في الرابعة عصراً. يقدّم كل مشتبه دليلاً على مكانه.",
+[["طارق","كنت في الشاطئ وقت الحريق، وهذا شريط كاميرا المنتجع."],["نادر","التقطت هذه الصورة لنفسي في الساحة عند الرابعة عصراً."],["وليد","كنت عند طبيب الأسنان."]],
+[["📹","كاميرا المنتجع: طارق على الشاطئ من الثالثة حتى السادسة."],["📸","في صورة نادر لا يكاد يظهر ظل: الشمس فوق رأسه تماماً."],["🦷","سجل العيادة: وليد على الكرسي من الثالثة والنصف."],["🛢️","عبوة وقود فارغة قرب المستودع."]],1,1,
+"انظر إلى الظلال.","انعدام الظل يعني أن الصورة التُقطت ظهراً لا عصراً."),
+C("دقّات الساعة","اختفت وصية الثري منير من خزنته قرابة العاشرة ليلاً.",
+[["ابن الأخ هاني","اتصلت بعمي من بيتي في العاشرة، وسمعت ساعته الكبيرة تدق عبر الهاتف."],["الطاهية أمينة","غادرت في الثامنة بالحافلة."],["السكرتير رائد","كنت أطبع رسائل في مكتبي البعيد."]],
+[["🚌","تذكرة حافلة أمينة: الثامنة وخمس دقائق."],["🔧","إيصال التصليح: آلية دقّ الساعة منزوعة منذ أسبوع."],["🖨️","الطابعة سجّلت صفحات لرائد بين التاسعة والحادية عشرة."],["📞","سجل الهاتف: لا مكالمة واردة من بيت هاني."]],0,1,
+"هل تستطيع الساعة أن تدق أصلاً؟","الساعة لا تدق منذ أسبوع، فرواية هاني مختلقة.")]}];
+let S={};try{S=JSON.parse(localStorage.khayt||"{}")}catch(e){}
+const $=document.getElementById("app");
+function view(html){$.innerHTML=html;scrollTo(0,0)}
+function btn(parent,text,fn,cls){const b=document.createElement("button");b.textContent=text;b.className=cls||"";b.onclick=()=>fn(b);parent.appendChild(b);return b}
+const q=s=>$.querySelector(s);
+const total=()=>Object.values(S).reduce((a,b)=>a+b,0);
+function home(){document.body.className="";const n=total();
+view(`<h1>🧵 خيط الحقيقة</h1><p class="note">رتبتك: ${n>=24?"كبير المحققين":n>=12?"محقق":"محقق مبتدئ"} · ⭐ ${n}/30</p><div id="m"></div>`);
+L.forEach((l,i)=>btn(q("#m"),l.n,()=>list(i),"go"))}
+function list(i){const l=L[i];document.body.className=l.d?"dark":"";view(`<h2>${l.n}</h2><div id="m"></div>`);
+l.cases.forEach((c,j)=>{const st=S[i+"-"+j],open=j==0||S[i+"-"+(j-1)];
+btn(q("#m"),`${open?"📁":"🔒"} ${j+1}. ${c.t} ${st?"⭐".repeat(st):""}`,()=>play(i,j)).disabled=!open});
+btn(q("#m"),"↩ الرئيسية",home)}
+function play(i,j){const c=L[i].cases[j],found=new Set();let tries=3,hint=false;
+function scene(){view(`<h2>${c.t}</h2><div class="c">${c.s}</div><p class="note">فتّش المكان: اكبس على الأغراض (${found.size}/4)</p><div class="scene" id="g"></div><div id="list"></div><div id="m"></div>`);
+[2,0,3,1].forEach(n=>btn(q("#g"),c.e[n][0],()=>{found.add(n);scene()},found.has(n)?"sel":""));
+found.forEach(n=>q("#list").insertAdjacentHTML("afterbegin",`<div class="c">${c.e[n][0]} ${c.e[n][1]}</div>`));
+if(found.size==4)btn(q("#m"),"استجوب المشتبهين ◀",accuse,"go");btn(q("#m"),"↩ القضايا",()=>list(i))}
+function accuse(){let who=null,ev=null;view(`<h2>مين المجرم؟</h2><div class="c">${c.s}</div><div id="p"></div><h2>شو الدليل اللي بيفضحه؟</h2><div id="ev"></div><div class="c" id="msg">المحاولات: ${tries}${hint?"<br>💡 "+c.h:""}</div><div id="m"></div>`);
+const pick=(box,text,set)=>btn(q(box),text,b=>{[...q(box).children].forEach(x=>x.classList.remove("sel"));b.classList.add("sel");set()});
+c.p.forEach((p,n)=>pick("#p",`👤 ${p[0]}: «${p[1]}»`,()=>who=n));
+c.e.forEach((e,n)=>pick("#ev",`${e[0]} ${e[1]}`,()=>ev=n));
+btn(q("#m"),"⚖️ وجّه الاتهام",()=>{if(who===null||ev===null){q("#msg").textContent="اختار مشتبه ودليل.";return}
+if(who===c.k&&ev===c.v)return end(true);
+if(--tries==0)return end(false);
+q("#msg").innerHTML=`❌ ${who===c.k?"المشتبه صح بس الدليل غلط":"الاتهام غلط"}. المحاولات: ${tries}${hint?"<br>💡 "+c.h:""}`},"go");
+btn(q("#m"),"💡 تلميح (بينقص نجمة)",()=>{hint=true;q("#msg").innerHTML=`المحاولات: ${tries}<br>💡 ${c.h}`});
+btn(q("#m"),"↩ مسرح الجريمة",scene)}
+function end(win){const stars=Math.max(1,tries-(hint?1:0)),k=i+"-"+j;
+if(win){S[k]=Math.max(S[k]||0,stars);try{localStorage.khayt=JSON.stringify(S)}catch(e){}}
+view(win?`<h1>✅ انحلّت!</h1><p class="note">${"⭐".repeat(stars)}</p><div class="c">${c.x}</div><div id="m"></div>`:`<h1>❌ فلت المجرم</h1><p class="note">ارجع دقّق بالأدلة.</p><div id="m"></div>`);
+if(!win)btn(q("#m"),"🔁 عيد القضية",()=>play(i,j),"go");else if(j<4)btn(q("#m"),"القضية الجاية ◀",()=>play(i,j+1),"go");
+btn(q("#m"),"↩ القضايا",()=>list(i))}
+scene()}
+window.khaytBack=()=>{const b=[...$.querySelectorAll('button')].reverse().find(x=>x.textContent.startsWith('↩'));if(b){b.click();return true}return false};
+home();
+</script></body></html>

@@ -1,4 +1,4 @@
-package com.syrex.game;
+package com.khayt.game;
 
 import android.app.Activity;
 import android.graphics.Color;
@@ -18,11 +18,11 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         Window w = getWindow();
-        w.setStatusBarColor(Color.parseColor("#070A12"));
-        w.setNavigationBarColor(Color.parseColor("#070A12"));
+        w.setStatusBarColor(Color.parseColor("#0F1217"));
+        w.setNavigationBarColor(Color.parseColor("#0F1217"));
 
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.parseColor("#070A12"));
+        webView.setBackgroundColor(Color.parseColor("#0F1217"));
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         webView.setLongClickable(false);
         webView.setHapticFeedbackEnabled(false);
@@ -43,7 +43,7 @@ public class MainActivity extends Activity {
     @Override
     public void onBackPressed() {
         // نسأل اللعبة أولًا: هل عالجت زر الرجوع؟ وإلا نغلق التطبيق.
-        webView.evaluateJavascript("window.syrexBack ? window.syrexBack() : false", value -> {
+        webView.evaluateJavascript("window.khaytBack ? window.khaytBack() : false", value -> {
             if (!"true".equals(value)) {
                 finish();
             }

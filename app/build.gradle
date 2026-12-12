@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.syrex.game'
+    namespace 'com.khayt.game'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.syrex.game"
+        applicationId "com.khayt.game"
         minSdk 21
         targetSdk 34
         versionCode 1
