@@ -1,18 +1,41 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>خيط الحقيقة</title>
 <style>
-:root{--bg:#f6ead3;--card:#fffaf0;--ink:#3a2a1a;--acc:#c2571f;--line:#e2cda6}
-body.dark{--bg:#0f1217;--card:#1a1f28;--ink:#e8e4da;--acc:#d4a73c;--line:#333c4b}
+:root{--bg:#0b1020;--bg2:#1a1f3d;--card:#171d36;--ink:#f3ecdc;--mut:#a9a6bb;--acc:#f0b443;--acc2:#e0524d;--line:#2e3660}
+body.pop{--bg:#2a1710;--bg2:#5a2d1a;--card:#fbf0d8;--ink:#f9efdc;--mut:#dcc3a0;--acc:#f3a83b;--line:#d9bd8b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Naskh Arabic",sans-serif;line-height:1.8}
-main{max-width:520px;margin:auto;padding:16px}
-h1{text-align:center;font-size:2rem;margin:24px 0 4px;color:var(--acc)}h2{font-size:1.25rem;margin:10px 0}
-.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
-button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;width:100%;margin:5px 0;text-align:right;cursor:pointer}
-button.go{background:var(--acc);border-color:var(--acc);color:#fff;text-align:center;font-weight:bold}
-button.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}button:disabled{opacity:.45}
-.scene{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.scene button{font-size:2.4rem;text-align:center;aspect-ratio:1;margin:0}
-.note{text-align:center;opacity:.75}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(circle at 50% -10%,var(--bg2),var(--bg) 70%) fixed;font-family:system-ui,"Noto Sans Arabic",sans-serif;line-height:1.75}
+main{max-width:520px;margin:auto;padding:18px 16px 40px;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+h1,h2,h3{font-family:"Noto Naskh Arabic",serif;margin:0}
+h1{font-size:2.4rem;text-align:center;color:var(--acc)}h2{font-size:1.45rem}
+h3{font-size:1.05rem;color:var(--acc);margin:20px 0 8px;display:flex;align-items:center;gap:10px}h3::after{content:"";flex:1;border-top:2px dashed currentColor;opacity:.35}
+.logo{display:block;margin:10px auto 0;width:130px}
+.sub{text-align:center;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:10px 0;box-shadow:0 8px 20px #0005}
+.pop .card,.pop .file,.pop .sus,.pop .clue{color:#3a2414}
+.story{border-right:6px solid var(--acc2);font-size:1.05rem}
+button{font:inherit;color:inherit;cursor:pointer;width:100%;text-align:right;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;margin:6px 0;transition:transform .1s,border-color .15s}
+button:active{transform:scale(.97)}button:disabled{opacity:.4}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:8px}.top button{width:44px;height:44px;flex:none;margin:0;padding:0;text-align:center;color:var(--ink);background:#ffffff14;border:0;font-size:1.3rem}
+.go{background:linear-gradient(180deg,#ffd36b,#e89a25);border:0;color:#2a1600!important;text-align:center;font-weight:800;box-shadow:0 5px 0 #9a5f12;margin-bottom:12px}
+.ghost{background:transparent;color:var(--ink)!important;text-align:center;border-color:#ffffff33}
+.lvl{display:flex;gap:14px;align-items:center;padding:18px;border:0;color:#fff;box-shadow:0 8px 20px #0006}
+.lvl i{font-style:normal;font-size:2.6rem}.lvl b{display:block;font-size:1.3rem}.lvl small{opacity:.85}
+.l0{background:linear-gradient(135deg,#c4622d,#7c2f1d)}.l1{background:linear-gradient(135deg,#2c3a78,#10142e)}
+.bar{height:8px;border-radius:9px;background:#ffffff1f;overflow:hidden}.bar div{height:100%;background:var(--acc)}
+.file{display:flex;gap:12px;align-items:center}.file .num{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#241400;font-weight:800}
+.file span{flex:1}.tag{font-style:normal;margin-left:6px;font-size:.72rem;background:var(--acc2);color:#fff;border-radius:6px;padding:1px 8px;margin-right:6px}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:16px 12px;border-radius:18px;border:8px solid #6b4526;background:#a9794a radial-gradient(#0002 1px,transparent 1.5px) 0 0/9px 9px}
+.board button{grid-column:span 2;aspect-ratio:1;margin:0;padding:0;text-align:center;font-size:2.3rem;background:#fffdf6;border:0;border-radius:6px;position:relative;box-shadow:0 5px 8px #0006;transform:rotate(-3deg)}
+.board button:nth-child(even){transform:rotate(3deg)}.board button:nth-child(4):nth-last-child(2){grid-column:2/span 2}
+.board button::before{content:"";position:absolute;top:5px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:var(--acc2);box-shadow:0 2px 3px #0007}
+.board button.sel{background:#ffe7a8}
+.sus,.clue{display:flex;gap:12px;align-items:center;margin:8px 0}.sus svg{width:54px;height:54px;flex:none}.clue i{font-style:normal;font-size:1.7rem}
+.sel{border-color:var(--acc)!important;box-shadow:0 0 0 3px var(--acc)}
+.pop .sel{box-shadow:0 0 0 4px var(--acc),0 0 0 7px #fff6}
+.stamp{width:max-content;margin:24px auto;padding:6px 26px;border:5px double currentColor;border-radius:12px;font-size:2rem;font-weight:900;transform:rotate(-9deg);animation:st .45s cubic-bezier(.2,2,.4,1)}
+@keyframes st{from{opacity:0;transform:scale(3) rotate(-9deg)}}
+.stars{text-align:center;font-size:2.2rem}.msg{text-align:center;min-height:1.6em}
 </style></head><body><main id="app"></main><script>
 // كل قضية: t العنوان، s القصة، p المشتبهين [الاسم، الإفادة]، e الأدلة [رمز، نص]، k رقم المجرم، v رقم الدليل الفاضح، h تلميح، x الحل
 const C=(t,s,p,e,k,v,h,x)=>({t,s,p,e,k,v,h,x});
@@ -58,40 +81,90 @@ C("دقّات الساعة","اختفت وصية الثري منير من خزن
 [["ابن الأخ هاني","اتصلت بعمي من بيتي في العاشرة، وسمعت ساعته الكبيرة تدق عبر الهاتف."],["الطاهية أمينة","غادرت في الثامنة بالحافلة."],["السكرتير رائد","كنت أطبع رسائل في مكتبي البعيد."]],
 [["🚌","تذكرة حافلة أمينة: الثامنة وخمس دقائق."],["🔧","إيصال التصليح: آلية دقّ الساعة منزوعة منذ أسبوع."],["🖨️","الطابعة سجّلت صفحات لرائد بين التاسعة والحادية عشرة."],["📞","سجل الهاتف: لا مكالمة واردة من بيت هاني."]],0,1,
 "هل تستطيع الساعة أن تدق أصلاً؟","الساعة لا تدق منذ أسبوع، فرواية هاني مختلقة.")]}];
+// القضايا الصعبة: 4 مشتبهين و5 أدلة، وبعضها بدّه دليلين
+L[0].cases.push(
+C("نقوط العريس","بعرس أبو العز اختفى ظرف النقوط عن الكرسي، وقت الزفّة بالضبط.",
+[["لؤي ابن العم","وقت الزفة كنت بالمطبخ عم شيل صحون."],["المصوّر زياد","من أول الزفة لآخرها ما نزّلت الكاميرا عن العريس."],["العمّة فوزية","كنت عم زغرد قدّام العروس."],["الطبّال حمدو","ما وقّفت دق ولا دقيقة."]],
+[["🥁","أبو العروس: الزفة بلّشت 9:00 وخلصت 9:20."],["📷","ذاكرة الكاميرا: صور كتير، بس ما في ولا صورة بين 8:55 و9:25."],["🍲","الطبّاخة: لؤي ما ترك المجلى من 8:45."],["🧣","شال العمة فوزية منسي على كرسي النقوط."],["🎥","فيديو موبايل طول الزفة: العمة قدام العروس، وصوت الطبل ما انقطع."]],1,[0,1],
+"قارن ساعة الزفة بساعة الصور.","المصوّر قال ما نزّل الكاميرا طول الزفة، بس ما في ولا صورة بهالوقت. الشال منسي من قبل، والفيديو بيبرّي العمة والطبّال."),
+C("فجرية الفرن","انسرقت مصاري من درج فرن أبو علي الفجر، قبل ما يوصل أي زبون.",
+[["الأجير كريم","وصلت الساعة 6، شفت الدرج مفتوح من الباب، وما خطّيت لجوّا أبداً."],["العجّان صبحي","خلصت العجنة ومشيت الساعة 4."],["الموزّع نضال","وقفت برا وما نزلت من السوزوكي."],["الحارس مرعي","كنت بأول السوق طول الليل."]],
+[["🌾","أبو علي: الساعة 4 ونص نخلت طحين، وغطّى أرض الفرن من جوّا."],["👞","بوط كريم مبيّض بالطحين من كعبه لبوزه."],["🧹","الرصيف برّا الباب مكنوس ونضيف، ما عليه ذرة طحين."],["👕","قميص صبحي المعلّق عليه طحين."],["☕","بيّاع القهوة: مرعي ونضال شربوا عندي وبوطهن نضيف."]],0,[0,1],
+"منين إجا الطحين عالبوط؟","الأرض انطحنت 4 ونص والرصيف نضيف، فبوط كريم ما بيتبيّض إلا إذا دخل. قميص صبحي طبيعي لأنو عجّان."),
+C("دفتر الديون","انشقّت صفحة من دفتر ديون السمّان أبو فؤاد وقت صلاة الضهر.",
+[["أم سليم","جبت لبن ودفعت كاش ومشيت قبل الأدان."],["أبو رامز","ما عليّ ولا ليرة، وطول عمري ما قربت على هالدفتر."],["الشاب مجد","عليّ دين وما بنكر، وبسدّه آخر الشهر."],["أبو عدنان","وقت الصلاة كنت واقف حد أبو فؤاد بالجامع."]],
+[["✏️","تظليل الصفحة اللي تحت الممزوقة بقلم رصاص طلّع: «أبو رامز — دين تلات شهور»."],["📄","صفحة مجد لسا بمحلها."],["👦","ابن الجيران: وقت الأدان شفت أبو رامز لحاله ورا الطاولة."],["🕌","أبو فؤاد: أبو عدنان كان حدّي بالصلاة."],["🥛","علبة لبن أم سليم ناقصة من البراد."]],1,[0,2],
+"مين إلو مصلحة، ومين كان هنيك؟","الأثر بيبيّن إنو الصفحة الممزوقة فيها دين أبو رامز اللي نكره، وابن الجيران شافه ورا الطاولة."),
+C("تلج العصير","انسرق درج محل العصير. يوم من أيام آب والحرارة 41.",
+[["سعيد","من ساعة وأنا قاعد عالكرسي برّا ناطر المعلم، وهاي كاستي ما شربت منها."],["الأجير تامر","كنت عم جيب فواكه من الهال."],["الجار أبو جمال","كنت نايم بمحلي."],["الزبونة ريم","أخدت عصيري ومشيت من ساعتين."]],
+[["🧊","كاسة سعيد عالرصيف وقطع التلج فيها لسا كاملة."],["🌡️","ميزان الحرارة عالباب: 41 درجة."],["🧾","فاتورة الهال باسم تامر قبل نص ساعة."],["😴","جار تاني: سمعت شخير أبو جمال كل الضهرية."],["🥤","كاسة ريم الفاضية بالزبالة."]],0,[0,1],
+"شو بيصير بالتلج بآب؟","بـ 41 درجة ما بيضل التلج كامل ساعة. سعيد لسا واصل، وقعدته الطويلة كذبة."),
+C("علبة الشاي","انسرق دهب أم سعيد. وقالت للجيران بس: «انسرقت من بيتي».",
+[["الكنّة سمر","والله ما بعرف وين كانت مخبّاية دهباتها."],["الجارة أم وسام","يا حرام! أكيد كسروا الخزانة."],["السنكري فهمي","أنا صلّحت الحنفية ومشيت، وشو دخّلني بعلبة الشاي؟"],["حفيدها أنس","كنت بالمدرسة."]],
+[["🤐","أم سعيد: ما حكيت لحدا من وين انسرق الدهب."],["🫖","أم سعيد نقلت الدهب على علبة الشاي مبارح بس."],["🚪","الخزانة مفتوحة ومو مكسورة."],["🏫","دفتر الحضور: أنس داوم كامل."],["🔧","الحنفية مصلّحة وشغالة."]],2,[0,1],
+"مين بيعرف أكتر من اللازم؟","المكان انتقل مبارح وما انحكى لحدا، وفهمي ذكر علبة الشاي من حاله."));
+L[1].cases.push(
+C("وصية تشرين","ظهرت وصية جديدة لرجل الأعمال فارس قبل توزيع التركة.",
+[["المحامي رشيد","وقّعها المرحوم أمامي يوم تاريخها المدوَّن، ورأيت قلمه بعيني."],["الأرملة هدى","لم أسمع بهذه الوصية قط."],["الابن طارق","كنت خارج البلاد طوال الخريف."],["الشريك وائل","زارني في المكتب مرة ولم يذكر وصية."]],
+[["📜","الوصية مؤرخة في 31 تشرين الثاني."],["🖋️","الحبر أسود من نوع شائع."],["🛂","جواز طارق: غادر في أيلول وعاد في كانون الأول."],["📅","دفتر وائل: زيارة واحدة من فارس."],["✍️","التوقيع يشبه توقيع فارس كثيراً."]],0,[0],
+"دقّق في التاريخ، لا في الخط.","تشرين الثاني ثلاثون يوماً فقط. المحامي شهد بتوقيع في يوم لا وجود له."),
+C("وجه في العتمة","سُرق تمثال من حديقة السفير في الثانية فجراً.",
+[["الجار مؤنس","رأيت من نافذتي وجه البستاني بوضوح عبر الحديقة، على ضوء القمر."],["البستاني عادل","كنت نائماً في بيتي."],["السائق فراس","أوصلت السفير إلى المطار ليلاً."],["الحارسة نور","غفوت في غرفة الحراسة."]],
+[["⚡","شركة الكهرباء: الحي كله بلا تيار من 1:30 حتى 3:00."],["☁️","الأرصاد: غيوم كثيفة حجبت القمر طوال الليل."],["✈️","ختم المطار: السفير سافر في الواحدة."],["🌱","مقص البستاني في مكانه المعتاد."],["🛌","وسادة في غرفة الحراسة."]],0,[0,1],
+"ليس المتهم دائماً من يُشار إليه.","لا كهرباء ولا قمر، فالرؤية مستحيلة. مؤنس اختلق الشهادة ليلصق السرقة بالبستاني."),
+C("الأرض الجافة","اقتُحمت فيلا ريفية وفُتحت خزنتها.",
+[["الدكتور سامي","وصلتُ بسيارتي في العاشرة ليلاً بعد قيادة ثلاث ساعات، فوجدت الباب مفتوحاً."],["المدبّرة وفاء","غادرت ظهراً بالحافلة."],["المزارع جابر","مررت في التاسعة ومعي مصباح ولم أدخل."],["ابنة المالك لين","كنت في حفل تخرّج."]],
+[["🌧️","المطر هطل من السادسة حتى الثامنة مساءً."],["🚗","الأرض تحت سيارة سامي جافة تماماً."],["👢","آثار جزمة جابر في الوحل تقف عند السور."],["🎓","صور الحفل: لين على المنصة طوال المساء."],["🚌","تذكرة وفاء: الواحدة ظهراً."]],0,[0,1],
+"ماذا تخبرك الأرض تحت السيارة؟","الأرض الجافة تعني أن السيارة متوقفة منذ ما قبل السادسة، لا من العاشرة."),
+C("ورود الأمس","اختفت قطعة أثرية من المتحف الليلة. التسجيل يُظهر القاعة هادئة.",
+[["فني المراقبة أيهم","التسجيل من الليلة وهو سليم: لم يدخل القاعة أحد."],["أمينة المتحف رهف","سلّمت المفاتيح وغادرت في السادسة."],["عامل النظافة حسن","نظّفت صباح أمس ولم أعد."],["المرشد قصي","آخر جولة لي كانت في الرابعة."]],
+[["🌹","في تسجيل «الليلة» مزهرية ورود حمراء بجانب القطعة."],["🗑️","سجل النظافة: الورود ذبلت ورُميت صباح أمس."],["🔑","سجل المفاتيح: رهف سلّمتها في السادسة."],["💻","غرفة التسجيلات لا يفتحها ليلاً إلا فني المراقبة."],["🎟️","آخر تذكرة جولة: الرابعة."]],0,[0,1],
+"هل ما تراه حدث الليلة حقاً؟","ورود رُميت أمس لا تظهر الليلة. التسجيل قديم أُعيد بثه، وأيهم أكّد أنه سليم."),
+C("بين صفحتين","سُرق مفتاح القبو، وكل من في المنزل يقدّم تفسيراً.",
+[["الضيف ماهر","لم ألمس المكتبة قط."],["السكرتيرة دانة","رأيت المفتاح آخر مرة صباحاً."],["ابن العم غسان","وجدت المفتاح مفقوداً لأني رأيت مكانه فارغاً بين الصفحتين 45 و46 من ديوان جدي."],["الطباخ منذر","لا أدخل المكتب."]],
+[["📕","في الديوان: كل ورقة وجهها رقم فردي وظهرها الزوجي الذي يليه."],["📚","لا توجد من الديوان سوى نسخة واحدة."],["🕰️","دانة وقّعت حضورها في الثامنة."],["🧤","قفازات ماهر في معطفه."],["🍳","منذر كان يعدّ الغداء."]],2,[0],
+"افتح أي كتاب وتأمل رقمي 45 و46.","45 و46 وجها ورقة واحدة، فلا يمكن وضع شيء بينهما. غسان يكذب."));
+L.forEach(l=>l.cases.forEach(c=>{c.v=[].concat(c.v)}));
 let S={};try{S=JSON.parse(localStorage.khayt||"{}")}catch(e){}
-const $=document.getElementById("app");
-function view(html){$.innerHTML=html;scrollTo(0,0)}
-function btn(parent,text,fn,cls){const b=document.createElement("button");b.textContent=text;b.className=cls||"";b.onclick=()=>fn(b);parent.appendChild(b);return b}
-const q=s=>$.querySelector(s);
-const total=()=>Object.values(S).reduce((a,b)=>a+b,0);
-function home(){document.body.className="";const n=total();
-view(`<h1>🧵 خيط الحقيقة</h1><p class="note">رتبتك: ${n>=24?"كبير المحققين":n>=12?"محقق":"محقق مبتدئ"} · ⭐ ${n}/30</p><div id="m"></div>`);
-L.forEach((l,i)=>btn(q("#m"),l.n,()=>list(i),"go"))}
-function list(i){const l=L[i];document.body.className=l.d?"dark":"";view(`<h2>${l.n}</h2><div id="m"></div>`);
-l.cases.forEach((c,j)=>{const st=S[i+"-"+j],open=j==0||S[i+"-"+(j-1)];
-btn(q("#m"),`${open?"📁":"🔒"} ${j+1}. ${c.t} ${st?"⭐".repeat(st):""}`,()=>play(i,j)).disabled=!open});
-btn(q("#m"),"↩ الرئيسية",home)}
-function play(i,j){const c=L[i].cases[j],found=new Set();let tries=3,hint=false;
-function scene(){view(`<h2>${c.t}</h2><div class="c">${c.s}</div><p class="note">فتّش المكان: اكبس على الأغراض (${found.size}/4)</p><div class="scene" id="g"></div><div id="list"></div><div id="m"></div>`);
-[2,0,3,1].forEach(n=>btn(q("#g"),c.e[n][0],()=>{found.add(n);scene()},found.has(n)?"sel":""));
-found.forEach(n=>q("#list").insertAdjacentHTML("afterbegin",`<div class="c">${c.e[n][0]} ${c.e[n][1]}</div>`));
-if(found.size==4)btn(q("#m"),"استجوب المشتبهين ◀",accuse,"go");btn(q("#m"),"↩ القضايا",()=>list(i))}
-function accuse(){let who=null,ev=null;view(`<h2>مين المجرم؟</h2><div class="c">${c.s}</div><div id="p"></div><h2>شو الدليل اللي بيفضحه؟</h2><div id="ev"></div><div class="c" id="msg">المحاولات: ${tries}${hint?"<br>💡 "+c.h:""}</div><div id="m"></div>`);
-const pick=(box,text,set)=>btn(q(box),text,b=>{[...q(box).children].forEach(x=>x.classList.remove("sel"));b.classList.add("sel");set()});
-c.p.forEach((p,n)=>pick("#p",`👤 ${p[0]}: «${p[1]}»`,()=>who=n));
-c.e.forEach((e,n)=>pick("#ev",`${e[0]} ${e[1]}`,()=>ev=n));
-btn(q("#m"),"⚖️ وجّه الاتهام",()=>{if(who===null||ev===null){q("#msg").textContent="اختار مشتبه ودليل.";return}
-if(who===c.k&&ev===c.v)return end(true);
-if(--tries==0)return end(false);
-q("#msg").innerHTML=`❌ ${who===c.k?"المشتبه صح بس الدليل غلط":"الاتهام غلط"}. المحاولات: ${tries}${hint?"<br>💡 "+c.h:""}`},"go");
-btn(q("#m"),"💡 تلميح (بينقص نجمة)",()=>{hint=true;q("#msg").innerHTML=`المحاولات: ${tries}<br>💡 ${c.h}`});
-btn(q("#m"),"↩ مسرح الجريمة",scene)}
+const $=document.getElementById("app"),q=s=>$.querySelector(s),LOGO=`<svg class="logo" viewBox="0 0 120 120"><circle cx="52" cy="52" r="34" fill="#ffffff12" stroke="#f0b443" stroke-width="8"/><path d="M77 77l27 27" stroke="#f0b443" stroke-width="12" stroke-linecap="round"/><path d="M8 66C28 30 46 84 62 50s26-6 52-36" fill="none" stroke="#e0524d" stroke-width="3.5" stroke-linecap="round"/><circle cx="8" cy="66" r="5" fill="#e0524d"/><circle cx="114" cy="14" r="5" fill="#e0524d"/></svg>`;
+const total=()=>Object.values(S).reduce((a,b)=>a+b,0),MAX=L.reduce((a,l)=>a+l.cases.length*3,0);
+let back=null;
+function view(html,theme,onBack){document.body.className=theme||"";$.innerHTML="";const d=document.createElement("div");d.innerHTML=html;$.append(...d.childNodes);back=onBack||null;
+const b=q(".top button");if(b)b.onclick=back;$.style.animation="none";$.offsetWidth;$.style.animation="";scrollTo(0,0)}
+function btn(sel,html,fn,cls){const b=document.createElement("button");b.innerHTML=html;b.className=cls||"";b.onclick=()=>fn(b);q(sel).appendChild(b);return b}
+window.khaytBack=()=>{if(back){back();return true}return false};
+const head=t=>`<div class="top"><button aria-label="رجوع">→</button><h2>${t}</h2></div>`;
+const th=i=>L[i].d?"":"pop";
+function face(n){const skin=["#f1c39b","#d99a6c","#f6d3b0","#b97a50"][n%4],hair=["#2b1b12","#6b3a1f","#161616","#8d8d96"][(n+n/4|0)%4],bg=["#e0524d","#3f7d6e","#5566b8","#c98a2b"][(n*3+1)%4];
+const tops=["M15 27c0-18 34-18 34 0-6-8-28-8-34 0z","M13 40c-6-34 44-34 38 0l-4-13c-9 2-21-1-26-6l-5 8z","M14 26c2-16 34-16 36 0l4 2H10z","M16 25c4-14 28-14 32 0-4-4-8-3-10-6-6 6-14 6-22 6z"];
+return `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="${bg}"/><path d="M12 62c2-18 38-18 40 0" fill="#1c2036"/><circle cx="32" cy="32" r="16" fill="${skin}"/><path d="${tops[(n*5+n/4|0)%4]}" fill="${hair}"/><circle cx="26" cy="33" r="2"/><circle cx="38" cy="33" r="2"/><path d="M27 41q5 ${n%2?3:-1} 10 0" stroke="#000" stroke-width="1.6" fill="none"/></svg>`}
+const rank=n=>n>=MAX*.8?"كبير المحققين":n>=MAX*.5?"محقق خبير":n>=MAX*.2?"محقق":"محقق مبتدئ";
+function home(){const n=total();view(`${LOGO}<h1>خيط الحقيقة</h1><p class="sub">كل كذبة إلها خيط… اسحبه</p><div class="card" style="color:var(--ink);background:#ffffff10"><b>🎖️ ${rank(n)}</b> · ⭐ ${n}/${MAX}<div class="bar"><div style="width:${n/MAX*100}%"></div></div></div><div id="m"></div>`);
+L.forEach((l,i)=>{const done=l.cases.filter((c,j)=>S[i+"-"+j]).length;btn("#m",`<i>${l.d?"🕵️":"🏘️"}</i><span><b>${l.d?"ملف غامض":"حارة شعبية"}</b><small>${done} من ${l.cases.length} قضايا محلولة</small></span>`,()=>list(i),"lvl l"+i)})}
+function list(i){const l=L[i];view(head(l.d?"ملف غامض":"حارة شعبية")+'<div id="m"></div>',th(i),home);
+l.cases.forEach((c,j)=>{const st=S[i+"-"+j],open=j==0||S[i+"-"+(j-1)];if(j==5)q("#m").insertAdjacentHTML("beforeend",'<h3>قضايا صعبة 🔥</h3>');
+btn("#m",`<div class="num">${open?j+1:"🔒"}</div><span><b>${c.t}</b>${j>=5?'<em class="tag">صعب</em>':""}<br>${st?"⭐".repeat(st):open?"ملف مفتوح":"مقفل"}</span>`,()=>play(i,j),"file").disabled=!open})}
+function play(i,j){const c=L[i].cases[j],N=c.e.length,need=c.v.length,found=new Set();let tries=3,hint=false;
+const order=[...Array(N).keys()].sort((a,b)=>(a*7+j+3)%N-(b*7+j+3)%N);
+const clue=n=>`<i>${c.e[n][0]}</i><span>${c.e[n][1]}</span>`;
+function scene(){view(`${head(c.t)}<div class="card story">${c.s}</div><h3>فتّش المكان ${found.size}/${N}</h3><div class="board" id="g"></div><div id="list"></div><div id="m"></div>`,th(i),()=>list(i));
+order.forEach(n=>btn("#g",c.e[n][0],()=>{const y=scrollY;found.add(n);scene();scrollTo(0,y)},found.has(n)?"sel":""));
+[...found].reverse().forEach(n=>q("#list").insertAdjacentHTML("beforeend",`<div class="card clue">${clue(n)}</div>`));
+if(found.size==N)btn("#m","استجوب المشتبهين ◀",accuse,"go")}
+function accuse(){let who=null;const ev=new Set();view(`${head("التحقيق")}<div class="card story">${c.s}</div><h3>مين الكذاب؟</h3><div id="p"></div><h3>${need>1?"اختار دليلين بيفضحوه":"شو الدليل اللي بيفضحه؟"}</h3><div id="ev"></div><p class="msg" id="msg"></p><div id="m"></div>`,th(i),scene);
+const msg=t=>{q("#msg").innerHTML=`${t?t+"<br>":""}المحاولات: ${"❤️".repeat(tries)}${hint?"<br>💡 "+c.h:""}`};msg();
+c.p.forEach((p,n)=>btn("#p",`${face(n+j*3+i)}<span><b>${p[0]}</b><br>«${p[1]}»</span>`,b=>{who=n;[...q("#p").children].forEach(x=>x.classList.toggle("sel",x==b))},"sus"));
+order.forEach(n=>btn("#ev",clue(n),b=>{if(need==1){ev.clear();[...q("#ev").children].forEach(x=>x.classList.remove("sel"))}
+if(ev.has(n))ev.delete(n);else if(ev.size<need)ev.add(n);b.classList.toggle("sel",ev.has(n))},"clue"));
+btn("#m","⚖️ وجّه الاتهام",()=>{if(who===null||ev.size<need){msg(need>1?"اختار مشتبه ودليلين.":"اختار مشتبه ودليل.");return}
+const ok=c.v.every(v=>ev.has(v));if(who===c.k&&ok)return end(true);
+if(--tries==0)return end(false);msg(who===c.k?"❌ المشتبه صح، بس الإثبات ناقص":"❌ الاتهام غلط")},"go");
+btn("#m","💡 تلميح (بينقص نجمة)",()=>{hint=true;msg()},"ghost")}
 function end(win){const stars=Math.max(1,tries-(hint?1:0)),k=i+"-"+j;
 if(win){S[k]=Math.max(S[k]||0,stars);try{localStorage.khayt=JSON.stringify(S)}catch(e){}}
-view(win?`<h1>✅ انحلّت!</h1><p class="note">${"⭐".repeat(stars)}</p><div class="c">${c.x}</div><div id="m"></div>`:`<h1>❌ فلت المجرم</h1><p class="note">ارجع دقّق بالأدلة.</p><div id="m"></div>`);
-if(!win)btn(q("#m"),"🔁 عيد القضية",()=>play(i,j),"go");else if(j<4)btn(q("#m"),"القضية الجاية ◀",()=>play(i,j+1),"go");
-btn(q("#m"),"↩ القضايا",()=>list(i))}
+view(head(c.t)+(win?`<div class="stamp" style="color:#4fc58a">انحلّت</div><div class="stars">${"⭐".repeat(stars)}</div><div class="card">${c.x}</div>`:`<div class="stamp" style="color:var(--acc2)">فلت!</div><p class="sub">ارجع دقّق بالأدلة.</p>`)+'<div id="m"></div>',th(i),()=>list(i));
+if(!win)btn("#m","🔁 عيد القضية",()=>play(i,j),"go");else if(j+1<L[i].cases.length)btn("#m","القضية الجاية ◀",()=>play(i,j+1),"go");
+btn("#m","📁 كل القضايا",()=>list(i),"ghost")}
 scene()}
-window.khaytBack=()=>{const b=[...$.querySelectorAll('button')].reverse().find(x=>x.textContent.startsWith('↩'));if(b){b.click();return true}return false};
 home();
 </script></body></html>

@@ -18,11 +18,11 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         Window w = getWindow();
-        w.setStatusBarColor(Color.parseColor("#0F1217"));
-        w.setNavigationBarColor(Color.parseColor("#0F1217"));
+        w.setStatusBarColor(Color.parseColor("#0B1020"));
+        w.setNavigationBarColor(Color.parseColor("#0B1020"));
 
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.parseColor("#0F1217"));
+        webView.setBackgroundColor(Color.parseColor("#0B1020"));
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         webView.setLongClickable(false);
         webView.setHapticFeedbackEnabled(false);
