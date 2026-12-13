@@ -28,12 +28,19 @@ jobs:
           echo "$KEY" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/khayt.keystore"
           echo "KHAYT_KEYSTORE=$RUNNER_TEMP/khayt.keystore" >> "$GITHUB_ENV"
       - run: gradle assembleDebug --no-daemon
-      - run: cp app/build/outputs/apk/debug/app-debug.apk khayt.apk
+      # khayt.apk يبقى حتى لا تنكسر الروابط القديمة
+      - run: |
+          cp app/build/outputs/apk/debug/app-debug.apk Rihlat-Al-Muhaqqiq.apk
+          cp Rihlat-Al-Muhaqqiq.apk khayt.apk
+          echo "{\"code\": $((100 + GITHUB_RUN_NUMBER))}" > version.json
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: khayt-latest
           name: رحلة المحقق
           body: ملف APK للعبة رحلة المحقق
-          files: khayt.apk
+          files: |
+            Rihlat-Al-Muhaqqiq.apk
+            khayt.apk
+            version.json
           make_latest: false
           target_commitish: ${{ github.sha }}

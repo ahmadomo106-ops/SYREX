@@ -38,6 +38,25 @@ public class MainActivity extends Activity {
         setContentView(webView);
 
         webView.loadUrl("file:///android_asset/index.html");
+
+        // إشعارات التحديث
+        if (android.os.Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+        } else {
+            checkUpdate();
+        }
+        UpdateJob.schedule(this);
+    }
+
+    private void checkUpdate() {
+        final android.content.Context app = getApplicationContext();
+        new Thread(() -> UpdateJob.check(app)).start();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        checkUpdate();
     }
 
     @Override

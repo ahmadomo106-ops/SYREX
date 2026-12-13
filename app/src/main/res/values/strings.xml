@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">رحلة المحقق</string>
+    <string name="update_channel">تحديثات اللعبة</string>
+    <string name="update_title">نزل تحديث جديد 🕵️</string>
+    <string name="update_text">اضغط لتنزيل النسخة الجديدة من رحلة المحقق</string>
 </resources>

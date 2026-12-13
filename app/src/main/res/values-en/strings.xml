@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Detective\'s Journey</string>
+    <string name="update_channel">Game updates</string>
+    <string name="update_title">New update available 🕵️</string>
+    <string name="update_text">Tap to download the new version</string>
 </resources>

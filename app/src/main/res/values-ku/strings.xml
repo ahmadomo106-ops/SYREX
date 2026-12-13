@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Rêwîtiya Dedektîf</string>
+    <string name="update_channel">Nûvekirinên lîstikê</string>
+    <string name="update_title">Nûvekirinek nû derket 🕵️</string>
+    <string name="update_text">Ji bo daxistina guhertoya nû bitikîne</string>
 </resources>
