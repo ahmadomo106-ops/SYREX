@@ -32,8 +32,8 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: khayt-latest
-          name: خيط الحقيقة
-          body: ملف APK للعبة خيط الحقيقة
+          name: رحلة المحقق
+          body: ملف APK للعبة رحلة المحقق
           files: khayt.apk
           make_latest: false
           target_commitish: ${{ github.sha }}
