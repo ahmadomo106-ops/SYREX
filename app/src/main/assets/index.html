@@ -67,6 +67,13 @@ nav button:nth-child(2){order:3}
 .dama .sq{aspect-ratio:1;margin:0;padding:0;border:0;border-radius:0;background:#e7c690;display:grid;place-items:center;transform:none;min-width:0}.dama .sq.alt{background:#d4ac72}
 .dama .sq.last{box-shadow:inset 0 0 0 3px #ffffffaa}.dama .sq.target{background:#8fd39a}.dama .sq.picked{background:#ffe27a}.dama .sq.must{box-shadow:inset 0 0 0 4px #d63b32}
 .pc{width:78%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:1.1rem;line-height:1;box-shadow:0 3px 0 #0007,inset 0 0 0 3px #0002}.pc.me{background:#fffaf0;color:#b8860b}.pc.him{background:#23201f;color:#f2b544}
+.l2{background:linear-gradient(135deg,#2f6b4f,#12302a)}
+.chess{grid-template-columns:repeat(8,1fr);border:6px solid #3a2a1a;border-radius:10px;overflow:hidden}
+.chess .sq{aspect-ratio:1;margin:0;padding:0;border:0;border-radius:0;background:#e9d7b5;display:grid;place-items:center;min-width:0;position:relative}.chess .sq.alt{background:#a97c50}
+.chess .sq.last{background:#d9d06a}.chess .sq.picked{background:#7fc4e8}.chess .sq.target::after{content:"";width:30%;height:30%;border-radius:50%;background:#1b7a3ecc}
+.chess .sq.grab{box-shadow:inset 0 0 0 4px #1b7a3e}.chess .sq.king{background:#e0524d}
+.cp{width:92%;height:92%;stroke-width:1.6;stroke-linejoin:round;pointer-events:none}.cp.w{fill:#fffdf5;stroke:#2a1c10}.cp.bk{fill:#27211d;stroke:#e8dcc4}.cp .ln{fill:none;stroke-width:2}.cp.w .eye{fill:#2a1c10}.cp.bk .eye{fill:#e8dcc4}
+.promo{display:flex;gap:8px}.promo button{aspect-ratio:1;padding:4px;background:#e9d7b5}
 #gift{position:fixed;inset:0;z-index:8;background:#000b;display:grid;place-items:center;padding:24px;text-align:center}#gift .card{width:100%;max-width:340px}
 .medals{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:2rem}.medals small{display:block;font-size:.7rem}.medals .off{filter:grayscale(1);opacity:.3}
 body,body.pop{--bg:#0e1d3a;--bg2:#213f72;--card:#182b52;--ink:#fff3dc;--mut:#aebbd6;--acc:#f2b544;--line:#2f477c}
@@ -298,9 +305,10 @@ function finish(res,coins){const gain=coins?reward(coins):0;sfx(res==='win'?'win
 q('#gs').innerHTML=`<b>${G()[res]}</b>${gain?` · +${gain} 🪙`:coins?`<br><small>${G().cap}</small>`:''}`}
 function games(){gameId++;view(`<h1>${G().title}</h1><div id="gl"></div>`,()=>home(current()),3);
 btn('#gl',`<i>❌⭕</i><span><b>${G().xo}</b></span>`,()=>levels('xo'),'lvl l0');
-btn('#gl',`<i>⚫⚪</i><span><b>${G().dama}</b></span>`,()=>levels('dama'),'lvl l1')}
-function levels(game){gameId++;view(`${head(G()[game])}<h3>${G().choose}</h3><div id="gl"></div>${game==='dama'?`<div class="card">${G().rules}</div>`:''}`,games);
-G().lv.forEach((t,i)=>btn('#gl',t,()=>(game==='xo'?xo:dama)(i),'go'))}
+btn('#gl',`<i>⚫⚪</i><span><b>${G().dama}</b></span>`,()=>levels('dama'),'lvl l1');
+btn('#gl',`<i>♞</i><span><b>${CT[D.lang].name}</b></span>`,()=>levels('chess'),'lvl l2')}
+function levels(game){gameId++;view(`${head(game==='chess'?CT[D.lang].name:G()[game])}<h3>${G().choose}</h3><div id="gl"></div>${game==='dama'?`<div class="card">${G().rules}</div>`:''}`,games);
+G().lv.forEach((t,i)=>btn('#gl',t,()=>({xo,dama,chess})[game](i),'go'))}
 
 // ----- XO -----
 const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
@@ -368,6 +376,82 @@ cell.className='sq'+(((i>>3)+i)%2?' alt':'')+(targets.has(i)?' target':'')+(path
 cell.dataset.i=i;if(p)cell.innerHTML=`<span class="pc ${p>0?'me':'him'}">${Math.abs(p)===2?'★':''}</span>`;cell.onclick=()=>tap(i);gb.appendChild(cell)});
 q('#cnt').textContent=`⚪ ${b.filter(x=>x>0).length}  ·  ⚫ ${b.filter(x=>x<0).length}`}
 btn('#m',G().again,()=>dama(level),'ghost');draw()}
+
+// ----- الشطرنج -----
+// 1 بيدق 2 حصان 3 فيل 4 قلعة 5 وزير 6 ملك. الموجب أبيض (اللاعب)، السالب أسود.
+const CT={ar:{name:'الشطرنج',check:'كش ملك!',mate:'كش مات',stale:'تعادل: ما في نقلة (ستالمات)',rep:'تعادل: تكرار الوضعية',fifty:'تعادل: 50 نقلة بلا أكل',mat:'تعادل: القطع ما بتكفي للمات',promo:'رقّي البيدق لـ:',undo:'↩️ رجّع نقلة'},
+en:{name:'Chess',check:'Check!',mate:'Checkmate',stale:'Draw: stalemate',rep:'Draw: repetition',fifty:'Draw: 50-move rule',mat:'Draw: not enough material',promo:'Promote the pawn to:',undo:'↩️ Undo move'},
+ku:{name:'Şetrenc',check:'Keş!',mate:'Mat',stale:'Wekhev: tevger nîne (pat)',rep:'Wekhev: dubarebûn',fifty:'Wekhev: qaîdeya 50 tevgeran',mat:'Wekhev: kevir têra matê nakin',promo:'Peyayê bike:',undo:'↩️ Tevgerê vegerîne'}};
+const PIECE={1:'<circle cx="22.5" cy="13" r="6"/><path d="M17 20h11l-2 3q2 8 7 13H12q5-5 7-13z"/>',
+2:'<path d="M14 37q0-9 8-16l-5 3-6 1-2-5 9-9 1-6 5 4q13 2 13 17v11z"/><circle cx="19" cy="13" r="1.4" class="eye"/>',
+3:'<circle cx="22.5" cy="7" r="3"/><path d="M22.5 10q11 9 6 19H16.500q-5-10 6-19zM16 31h13l3 6H13z"/><path d="M22.500 15v9M18.500 19h8" class="ln"/>',
+4:'<path d="M11 9h5v4h4V9h5v4h4V9h5v9l-4 3v11l3 5H12l3-5V21l-4-3z"/>',
+5:'<path d="M9 14l7 9 1-13 5.500 12L28 10l1 13 7-9-4 18 2 5H11l2-5z"/><circle cx="9" cy="12" r="2.500"/><circle cx="17" cy="8" r="2.500"/><circle cx="28" cy="8" r="2.500"/><circle cx="36" cy="12" r="2.500"/>',
+6:'<path d="M20.500 4h4v4h4v4h-4v5h-4v-5h-4V8h4z"/><path d="M12 37q-8-14 2-18 6-2 8.500 4 2.500-6 8.500-4 10 4 2 18z"/>'};
+const icon=p=>`<svg viewBox="0 0 45 45" class="cp ${p>0?'w':'bk'}">${PIECE[Math.abs(p)]}<path d="M10 37h25v4H10z"/></svg>`;
+const cStart=()=>{const back=[4,2,3,5,6,3,2,4],b=Array(64).fill(0);for(let i=0;i<8;i++){b[i]=-back[i];b[8+i]=-1;b[48+i]=1;b[56+i]=back[i]}return{b,t:1,c:15,ep:-1,h:0}};
+const KN=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]],ORT=[[1,0],[-1,0],[0,1],[0,-1]],DIA=[[1,1],[1,-1],[-1,1],[-1,-1]],ALL=ORT.concat(DIA);
+function attacked(b,sq,by){const r=sq>>3,c=sq&7,at=(y,x)=>inB(y,x)?b[y*8+x]:0;
+if(at(r+by,c-1)===by||at(r+by,c+1)===by)return true;
+for(const [y,x] of KN)if(at(r+y,c+x)===2*by)return true;
+for(const [y,x] of ALL)if(at(r+y,c+x)===6*by)return true;
+for(let d=0;d<8;d++){const [dy,dx]=ALL[d];let y=r+dy,x=c+dx;while(inB(y,x)){const p=b[y*8+x];if(p){if(p===5*by||p===(d<4?4:3)*by)return true;break}y+=dy;x+=dx}}
+return false}
+const inCheck=(b,side)=>attacked(b,b.indexOf(6*side),-side);
+function pseudo(s){const {b,t,ep,c}=s,out=[],add=(f,to,o)=>out.push({f,to,...o});
+for(let i=0;i<64;i++){const p=b[i];if(p*t<=0)continue;const k=p*t,r=i>>3,x0=i&7;
+if(k===1){const y=r-t,last=y===0||y===7,push=(to,o)=>{if(last)for(const pr of[5,4,3,2])add(i,to,{pr,...o});else add(i,to,o)};
+if(!b[y*8+x0]){push(y*8+x0);if(r===(t>0?6:1)&&!b[(r-2*t)*8+x0])add(i,(r-2*t)*8+x0,{dbl:true})}
+for(const dx of[-1,1]){const x=x0+dx;if(x<0||x>7)continue;const to=y*8+x;if(b[to]*t<0)push(to);else if(to===ep)add(i,to,{enp:true})}
+continue}
+if(k===2||k===6){for(const [dy,dx] of k===2?KN:ALL){const y=r+dy,x=x0+dx;if(inB(y,x)&&b[y*8+x]*t<=0)add(i,y*8+x)}}
+else for(const [dy,dx] of k===3?DIA:k===4?ORT:ALL){let y=r+dy,x=x0+dx;while(inB(y,x)){const q2=b[y*8+x];if(q2*t<=0)add(i,y*8+x);if(q2)break;y+=dy;x+=dx}}
+if(k===6){const home=t>0?60:4;if(i===home&&!attacked(b,i,-t)){
+if(c&(t>0?1:4)&&!b[i+1]&&!b[i+2]&&b[i+3]===4*t&&!attacked(b,i+1,-t))add(i,i+2,{castle:true});
+if(c&(t>0?2:8)&&!b[i-1]&&!b[i-2]&&!b[i-3]&&b[i-4]===4*t&&!attacked(b,i-1,-t))add(i,i-2,{castle:true})}}}
+return out}
+const RIGHTS={60:~3,63:~1,56:~2,4:~12,7:~4,0:~8};
+function make(s,m){const b=s.b.slice(),t=s.t,p=b[m.f],cap=b[m.to]||m.enp;b[m.to]=m.pr?m.pr*t:p;b[m.f]=0;
+if(m.enp)b[m.to+8*t]=0;if(m.castle){const k=m.to>m.f;b[k?m.f+1:m.f-1]=b[k?m.f+3:m.f-4];b[k?m.f+3:m.f-4]=0}
+let c=s.c;if(m.f in RIGHTS)c&=RIGHTS[m.f];if(m.to in RIGHTS)c&=RIGHTS[m.to];
+return{b,t:-t,c,ep:m.dbl?(m.f+m.to)/2:-1,h:cap||p*t===1?0:s.h+1}}
+const legal=s=>pseudo(s).filter(m=>!inCheck(make(s,m).b,s.t));
+const key=s=>s.b.join()+s.t+s.c+s.ep;
+function cResult(s,seen){if(!legal(s).length)return inCheck(s.b,s.t)?'mate':'stale';if(s.h>=100)return 'fifty';if(seen&&seen[key(s)]>=3)return 'rep';
+const rest=s.b.filter(p=>p&&Math.abs(p)!==6);if(!rest.length||(rest.length===1&&(Math.abs(rest[0])===2||Math.abs(rest[0])===3)))return 'mat';return null}
+// ----- تفكير الكمبيوتر -----
+const VAL=[0,100,320,330,500,900,0];
+function cEval(s){let v=0,big=0;for(const p of s.b){const k=Math.abs(p);if(k>1&&k<6)big+=VAL[k]}const end=big<2600;
+for(let i=0;i<64;i++){const p=s.b[i];if(!p)continue;const k=Math.abs(p),w=p>0,r=w?7-(i>>3):i>>3,x=i&7,mid=7-Math.abs(2*x-7)/2-Math.abs(2*(i>>3)-7)/2;let e=VAL[k];
+if(k===1)e+=r*r*(end?5:2)+(x>2&&x<5&&r>2?18:0);else if(k===2)e+=mid*9-18;else if(k===3)e+=mid*5-8;else if(k===4)e+=r===6?20:0;else if(k===5)e+=mid*2;else e+=end?mid*8:-mid*9-r*12;
+v+=w?e:-e}return v*s.t}
+let cDead=0;
+const order=(s,ms)=>ms.map(m=>[m,(s.b[m.to]?10*VAL[Math.abs(s.b[m.to])]-VAL[Math.abs(s.b[m.f])]/10:0)+(m.pr?VAL[m.pr]:0)]).sort((a,b)=>b[1]-a[1]).map(a=>a[0]);
+function quiet(s,al,be,d){const stand=cEval(s);if(stand>=be)return be;if(stand>al)al=stand;if(d<=0)return al;
+for(const m of order(s,pseudo(s).filter(m=>s.b[m.to]||m.pr))){const n=make(s,m);if(inCheck(n.b,s.t))continue;const v=-quiet(n,-be,-al,d-1);if(v>=be)return be;if(v>al)al=v}return al}
+function nega(s,d,al,be){if(Date.now()>cDead)throw 0;if(d<=0)return quiet(s,al,be,4);let any=false;
+for(const m of order(s,pseudo(s))){const n=make(s,m);if(inCheck(n.b,s.t))continue;any=true;const v=-nega(n,d-1,-be,-al);if(v>=be)return be;if(v>al)al=v}
+if(!any)return inCheck(s.b,s.t)?-100000-d:0;return al}
+function cBest(s,level,seen){let ms=order(s,legal(s));if(ms.length<2)return ms[0];
+if(level===0&&Math.random()<.3)return ms[Math.random()*ms.length|0];
+const depth=[1,3,6][level],noise=[60,15,0][level];cDead=Date.now()+[600,1200,2500][level];let pick=ms[0];
+try{for(let d=1;d<=depth;d++){const sc=[];let top=-1e9;for(const m of ms){const n=make(s,m);let v=-nega(n,d-1,-1e9,-(top-noise-1));if(seen&&seen[key(n)])v=Math.min(v,0);sc.push([m,v+Math.random()*noise,v]);if(v>top)top=v}
+sc.sort((a,b)=>b[1]-a[1]);pick=sc[0][0];ms=sc.map(a=>a[0])}}catch(e){if(e!==0)throw e}return pick}
+function chess(level){const id=++gameId,C=CT[D.lang];let s=cStart(),sel=-1,over=false,busy=false,last=[],hist=[],seen={[key(s)]:1},promo=null;
+view(`${head(C.name+' · '+G().lv[level])}<p class="msg" id="gs">${G().you}</p><div class="gboard chess" id="gb"></div><div id="pr"></div><div id="m"></div>`,()=>levels('chess'));
+const play1=m=>{const cap=s.b[m.to]||m.enp;s=make(s,m);last=[m.f,m.to];seen[key(s)]=(seen[key(s)]||0)+1;sfx(cap?'coin':'tap');sel=-1;draw();
+const res=cResult(s,seen);if(!res){q('#gs').textContent=(inCheck(s.b,s.t)?C.check+' ':'')+(s.t>0?G().you:G().ai);return false}
+over=true;const out=res==='mate'?(s.t<0?'win':'lose'):'draw';finish(out,out==='win'?[15,30,50][level]:0);q('#gs').insertAdjacentHTML('beforeend',`<br><small>${C[res]}</small>`);return true};
+function mine(m){hist.push({s,last,seen:{...seen}});promo=null;q('#pr').innerHTML='';if(play1(m))return;busy=true;
+setTimeout(()=>{if(!playing(id))return;play1(cBest(s,level,seen));busy=false},350)}
+function tap(i){if(over||busy||s.t<0||promo)return;const ms=legal(s),hit=ms.filter(m=>m.f===sel&&m.to===i);
+if(hit.length>1){promo=hit;q('#pr').innerHTML=`<p class="sub">${C.promo}</p><div class="promo"></div>`;hit.forEach(m=>btn('.promo',icon(m.pr),()=>mine(m)));return}
+if(hit.length){mine(hit[0]);return}sel=s.b[i]>0&&ms.some(m=>m.f===i)?i:-1;draw()}
+function draw(){const targets=new Set(sel<0?[]:legal(s).filter(m=>m.f===sel).map(m=>m.to)),king=inCheck(s.b,s.t)?s.b.indexOf(6*s.t):-1,gb=q('#gb');gb.innerHTML='';
+s.b.forEach((p,i)=>{const cell=document.createElement('button');cell.className='sq'+(((i>>3)+i)%2?' alt':'')+(last.includes(i)?' last':'')+(i===sel?' picked':'')+(targets.has(i)?(p?' grab':' target'):'')+(i===king?' king':'');
+cell.dataset.i=i;if(p)cell.innerHTML=icon(p);cell.onclick=()=>tap(i);gb.appendChild(cell)})}
+btn('#m',C.undo,()=>{if(busy||!hist.length)return;const h=hist.pop();s=h.s;last=h.last;seen=h.seen;sel=-1;over=false;promo=null;q('#pr').innerHTML='';q('#gs').textContent=G().you;draw()},'ghost');
+btn('#m',G().again,()=>chess(level),'ghost');draw()}
 
 nav.insertAdjacentHTML('beforeend','<button><i>☕</i><span></span></button>');
 btnNav(0,home);btnNav(1,account);btnNav(2,games);applyLang();document.getElementById('sptitle').textContent=U().title;document.getElementById('sptag').textContent=U().tag;
