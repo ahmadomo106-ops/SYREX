@@ -74,6 +74,7 @@ nav button:nth-child(2){order:3}
 .chess .sq.grab{box-shadow:inset 0 0 0 4px #1b7a3e}.chess .sq.king{background:#e0524d}
 .cp{width:92%;height:92%;stroke-width:1.6;stroke-linejoin:round;pointer-events:none}.cp.w{fill:#fffdf5;stroke:#2a1c10}.cp.bk{fill:#27211d;stroke:#e8dcc4}.cp .ln{fill:none;stroke-width:2}.cp.w .eye{fill:#2a1c10}.cp.bk .eye{fill:#e8dcc4}
 .promo{display:flex;gap:8px}.promo button{aspect-ratio:1;padding:4px;background:#e9d7b5}
+.chess.duo .cp.bk{transform:rotate(180deg)}
 #gift{position:fixed;inset:0;z-index:8;background:#000b;display:grid;place-items:center;padding:24px;text-align:center}#gift .card{width:100%;max-width:340px}
 .medals{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:2rem}.medals small{display:block;font-size:.7rem}.medals .off{filter:grayscale(1);opacity:.3}
 body,body.pop{--bg:#0e1d3a;--bg2:#213f72;--card:#182b52;--ink:#fff3dc;--mut:#aebbd6;--acc:#f2b544;--line:#2f477c}
@@ -298,6 +299,11 @@ rules:'A man moves one square forward or sideways. Capturing is compulsory. Reac
 ku:{tab:'Bêhnvedan',title:'Bêhnvedana Dedektîf ☕',xo:'XO',dama:'Dama Şamî',choose:'Asta komputerê hilbijêre',lv:['Hêsan','Navîn','Zehmet'],you:'Dora te ye',ai:'Komputer difikire…',win:'Te bir! 🎉',lose:'Komputer bir',draw:'Wekhev',again:'🔁 Lîstikeke nû',eat:'Divê tu bixwî, û herî zêde bixwî.',cap:'Tu gihîştî sînorê zêrên îro yên lîstikan.',
 rules:'Kevir gavekê ber bi pêş an kêlekê ve diçe. Xwarin mecbûrî ye. Yê digihîje rêza dawî dibe şêx.'}};
 const G=()=>GT[D.lang];
+const F={ar:{friend:'👬 مع رفيقي',w:'دور الأبيض ⚪',b:'دور الأسود ⚫',ww:'ربح الأبيض ⚪ 🎉',wb:'ربح الأسود ⚫ 🎉',x:'دور X',o:'دور O',wx:'ربح X 🎉',wo:'ربح O 🎉',vs:'أو ضد الكمبيوتر'},
+en:{friend:'👬 With a friend',w:"White's turn ⚪",b:"Black's turn ⚫",ww:'White wins ⚪ 🎉',wb:'Black wins ⚫ 🎉',x:"X's turn",o:"O's turn",wx:'X wins 🎉',wo:'O wins 🎉',vs:'or against the computer'},
+ku:{friend:'👬 Bi hevalê xwe re',w:'Dora spî ⚪',b:'Dora reş ⚫',ww:'Spî bir ⚪ 🎉',wb:'Reş bir ⚫ 🎉',x:'Dora X',o:'Dora O',wx:'X bir 🎉',wo:'O bir 🎉',vs:'an li dijî komputerê'}};
+const FR=()=>F[D.lang],lvName=l=>l<0?FR().friend:G().lv[l];
+const say=html=>{q('#gs').innerHTML=`<b>${html}</b>`};
 let gameId=0;
 const playing=(id)=>id===gameId&&!!q('.gboard');
 function reward(n){const day=new Date().toDateString();if(!D.gw||D.gw.day!==day)D.gw={day,sum:0};const gain=Math.min(n,100-D.gw.sum);D.gw.sum+=gain;D.c+=gain;save();return gain}
@@ -307,7 +313,8 @@ function games(){gameId++;view(`<h1>${G().title}</h1><div id="gl"></div>`,()=>ho
 btn('#gl',`<i>❌⭕</i><span><b>${G().xo}</b></span>`,()=>levels('xo'),'lvl l0');
 btn('#gl',`<i>⚫⚪</i><span><b>${G().dama}</b></span>`,()=>levels('dama'),'lvl l1');
 btn('#gl',`<i>♞</i><span><b>${CT[D.lang].name}</b></span>`,()=>levels('chess'),'lvl l2')}
-function levels(game){gameId++;view(`${head(game==='chess'?CT[D.lang].name:G()[game])}<h3>${G().choose}</h3><div id="gl"></div>${game==='dama'?`<div class="card">${G().rules}</div>`:''}`,games);
+function levels(game){gameId++;view(`${head(game==='chess'?CT[D.lang].name:G()[game])}<div id="fr"></div><h3>${FR().vs}</h3><div id="gl"></div>${game==='dama'?`<div class="card">${G().rules}</div>`:''}`,games);
+btn('#fr',FR().friend,()=>({xo,dama,chess})[game](-1),'lvl l2');
 G().lv.forEach((t,i)=>btn('#gl',t,()=>({xo,dama,chess})[game](i),'go'))}
 
 // ----- XO -----
@@ -318,11 +325,11 @@ function xoMove(b,level){const free=b.map((v,i)=>v?-1:i).filter(i=>i>=0),rnd=a=>
 if(level===0)return rnd(free);
 if(level===1){for(const who of ['O','X'])for(const i of free){b[i]=who;const w=xoWin(b);b[i]='';if(w===who)return i}return rnd(free)}
 const sc=free.map(i=>{b[i]='O';const s=xoScore(b,'X');b[i]='';return s}),best=Math.max(...sc);return rnd(free.filter((i,k)=>sc[k]===best))}
-function xo(level){const id=++gameId,b=Array(9).fill('');let busy=false,over=false;
-view(`${head(G().xo+' · '+G().lv[level])}<p class="msg" id="gs">${G().you}</p><div class="gboard xo" id="gb"></div><div id="m"></div>`,()=>levels('xo'));
-const draw=()=>{q('#gb').innerHTML='';b.forEach((v,i)=>btn('#gb',v,()=>{if(busy||over||b[i])return;b[i]='X';draw();if(check())return;busy=true;q('#gs').textContent=G().ai;
+function xo(level){const id=++gameId,b=Array(9).fill(''),duo=level<0;let busy=false,over=false,turn='X';
+view(`${head(G().xo+' · '+lvName(level))}<p class="msg" id="gs">${duo?FR().x:G().you}</p><div class="gboard xo" id="gb"></div><div id="m"></div>`,()=>levels('xo'));
+const draw=()=>{q('#gb').innerHTML='';b.forEach((v,i)=>btn('#gb',v,()=>{if(busy||over||b[i])return;b[i]=duo?turn:'X';draw();if(check())return;if(duo){turn=turn==='X'?'O':'X';say(turn==='X'?FR().x:FR().o);return}busy=true;q('#gs').textContent=G().ai;
 setTimeout(()=>{if(!playing(id))return;b[xoMove(b,level)]='O';busy=false;draw();if(!check())q('#gs').textContent=G().you},350)},'c'+v))};
-const check=()=>{const w=xoWin(b);if(!w)return false;over=true;const res=w==='X'?'win':w==='O'?'lose':'draw';finish(res,res==='win'?[2,5,15][level]:res==='draw'&&level===2?5:0);return true};
+const check=()=>{const w=xoWin(b);if(!w)return false;over=true;if(duo){sfx(w==='='?'clue':'win');say(w==='='?G().draw:w==='X'?FR().wx:FR().wo);return true}const res=w==='X'?'win':w==='O'?'lose':'draw';finish(res,res==='win'?[2,5,15][level]:res==='draw'&&level===2?5:0);return true};
 btn('#m',G().again,()=>xo(level),'ghost');draw()}
 
 // ----- الضامة الشامية (قواعد الضامة التركية) -----
@@ -358,17 +365,17 @@ try{for(let d=1;d<=max;d++){let top=-1e9,list=[];for(const m of ms){const s=sear
 pick=list[Math.random()*list.length|0]}}catch(e){if(e!==0)throw e}return pick}
 function dResult(b,side,quiet){if(!moves(b,side).length)return side===1?'lose':'win';
 const a=b.filter(x=>x>0),c=b.filter(x=>x<0);if(quiet>=50||(a.length===1&&c.length===1&&a[0]===2&&c[0]===-2))return 'draw';return null}
-function dama(level){const id=++gameId;let b=dStart(),path=[],turn=1,quiet=0,over=false,lastMove=[];
-view(`${head(G().dama+' · '+G().lv[level])}<p class="msg" id="gs">${G().you}</p><div class="gboard dama" id="gb"></div><p class="sub" id="cnt"></p><div id="m"></div>`,()=>levels('dama'));
+function dama(level){const id=++gameId,duo=level<0;let b=dStart(),path=[],turn=1,quiet=0,over=false,lastMove=[];
+view(`${head(G().dama+' · '+lvName(level))}<p class="msg" id="gs">${duo?FR().w:G().you}</p><div class="gboard dama" id="gb"></div><p class="sub" id="cnt"></p><div id="m"></div>`,()=>levels('dama'));
 const after=(m,side)=>{quiet=m.cap.length||Math.abs(b[m.path[0]])===1?0:quiet+1;b=apply(b,m);lastMove=m.path;sfx(m.cap.length?'coin':'tap');turn=-side;path=[];
-const res=dResult(b,turn,quiet);draw();if(res){over=true;finish(res,res==='win'?[10,20,35][level]:0);return true}return false};
-function tap(i){if(over||turn!==1)return;const ms=moves(b,1);
+const res=dResult(b,turn,quiet);draw();if(res){over=true;if(duo){sfx(res==='draw'?'clue':'win');say(res==='draw'?G().draw:res==='win'?FR().ww:FR().wb);return true}finish(res,res==='win'?[10,20,35][level]:0);return true}return false};
+function tap(i){if(over||(!duo&&turn!==1))return;const ms=moves(b,turn);
 const next=path.length?ms.filter(m=>path.every((s,k)=>m.path[k]===s)&&m.path[path.length]===i):[];
 if(next.length){path.push(i);const done=next.find(m=>m.path.length===path.length);
-if(!done){draw();return}if(after(done,1))return;q('#gs').textContent=G().ai;
+if(!done){draw();return}if(after(done,turn))return;if(duo){say(turn===1?FR().w:FR().b);return}q('#gs').textContent=G().ai;
 setTimeout(()=>{if(!playing(id))return;if(!after(best(b,level),-1))q('#gs').textContent=G().you},450);return}
-if(b[i]>0){if(ms.some(m=>m.path[0]===i)){path=[i];q('#gs').textContent=G().you}else if(ms.length&&ms[0].cap.length)q('#gs').textContent=G().eat;else path=[];draw()}}
-function draw(){const ms=turn===1&&!over?moves(b,1):[],must=ms.length&&ms[0].cap.length;
+if(b[i]*turn>0){if(ms.some(m=>m.path[0]===i)){path=[i];q('#gs').textContent=duo?(turn===1?FR().w:FR().b):G().you}else if(ms.length&&ms[0].cap.length)q('#gs').textContent=G().eat;else path=[];draw()}}
+function draw(){const ms=(duo||turn===1)&&!over?moves(b,turn):[],must=ms.length&&ms[0].cap.length;
 const live=path.length?ms.filter(m=>path.every((s,k)=>m.path[k]===s)):[],targets=new Set(live.map(m=>m.path[path.length]));
 let show=b;if(path.length>1){const m=live[0];show=b.slice();show[path[path.length-1]]=show[path[0]];show[path[0]]=0;m.cap.slice(0,path.length-1).forEach(v=>show[v]=0)}
 const gb=q('#gb');gb.innerHTML='';show.forEach((p,i)=>{const cell=document.createElement('button');
@@ -437,20 +444,20 @@ if(level===0&&Math.random()<.3)return ms[Math.random()*ms.length|0];
 const depth=[1,3,6][level],noise=[60,15,0][level];cDead=Date.now()+[600,1200,2500][level];let pick=ms[0];
 try{for(let d=1;d<=depth;d++){const sc=[];let top=-1e9;for(const m of ms){const n=make(s,m);let v=-nega(n,d-1,-1e9,-(top-noise-1));if(seen&&seen[key(n)])v=Math.min(v,0);sc.push([m,v+Math.random()*noise,v]);if(v>top)top=v}
 sc.sort((a,b)=>b[1]-a[1]);pick=sc[0][0];ms=sc.map(a=>a[0])}}catch(e){if(e!==0)throw e}return pick}
-function chess(level){const id=++gameId,C=CT[D.lang];let s=cStart(),sel=-1,over=false,busy=false,last=[],hist=[],seen={[key(s)]:1},promo=null;
-view(`${head(C.name+' · '+G().lv[level])}<p class="msg" id="gs">${G().you}</p><div class="gboard chess" id="gb"></div><div id="pr"></div><div id="m"></div>`,()=>levels('chess'));
+function chess(level){const id=++gameId,C=CT[D.lang],duo=level<0,who=()=>duo?(s.t>0?FR().w:FR().b):(s.t>0?G().you:G().ai);let s=cStart(),sel=-1,over=false,busy=false,last=[],hist=[],seen={[key(s)]:1},promo=null;
+view(`${head(C.name+' · '+lvName(level))}<p class="msg" id="gs">${duo?FR().w:G().you}</p><div class="gboard chess${duo?' duo':''}" id="gb"></div><div id="pr"></div><div id="m"></div>`,()=>levels('chess'));
 const play1=m=>{const cap=s.b[m.to]||m.enp;s=make(s,m);last=[m.f,m.to];seen[key(s)]=(seen[key(s)]||0)+1;sfx(cap?'coin':'tap');sel=-1;draw();
-const res=cResult(s,seen);if(!res){q('#gs').textContent=(inCheck(s.b,s.t)?C.check+' ':'')+(s.t>0?G().you:G().ai);return false}
-over=true;const out=res==='mate'?(s.t<0?'win':'lose'):'draw';finish(out,out==='win'?[15,30,50][level]:0);q('#gs').insertAdjacentHTML('beforeend',`<br><small>${C[res]}</small>`);return true};
-function mine(m){hist.push({s,last,seen:{...seen}});promo=null;q('#pr').innerHTML='';if(play1(m))return;busy=true;
+const res=cResult(s,seen);if(!res){q('#gs').textContent=(inCheck(s.b,s.t)?C.check+' ':'')+who();return false}
+over=true;if(duo){sfx(res==='mate'?'win':'clue');say(res==='mate'?(s.t<0?FR().ww:FR().wb):G().draw);q('#gs').insertAdjacentHTML('beforeend',`<br><small>${C[res]}</small>`);return true}const out=res==='mate'?(s.t<0?'win':'lose'):'draw';finish(out,out==='win'?[15,30,50][level]:0);q('#gs').insertAdjacentHTML('beforeend',`<br><small>${C[res]}</small>`);return true};
+function mine(m){hist.push({s,last,seen:{...seen}});promo=null;q('#pr').innerHTML='';if(play1(m)||duo)return;busy=true;
 setTimeout(()=>{if(!playing(id))return;play1(cBest(s,level,seen));busy=false},350)}
-function tap(i){if(over||busy||s.t<0||promo)return;const ms=legal(s),hit=ms.filter(m=>m.f===sel&&m.to===i);
-if(hit.length>1){promo=hit;q('#pr').innerHTML=`<p class="sub">${C.promo}</p><div class="promo"></div>`;hit.forEach(m=>btn('.promo',icon(m.pr),()=>mine(m)));return}
-if(hit.length){mine(hit[0]);return}sel=s.b[i]>0&&ms.some(m=>m.f===i)?i:-1;draw()}
+function tap(i){if(over||busy||(!duo&&s.t<0)||promo)return;const ms=legal(s),hit=ms.filter(m=>m.f===sel&&m.to===i);
+if(hit.length>1){promo=hit;q('#pr').innerHTML=`<p class="sub">${C.promo}</p><div class="promo"></div>`;hit.forEach(m=>btn('.promo',icon(m.pr*s.t),()=>mine(m)));return}
+if(hit.length){mine(hit[0]);return}sel=s.b[i]*s.t>0&&ms.some(m=>m.f===i)?i:-1;draw()}
 function draw(){const targets=new Set(sel<0?[]:legal(s).filter(m=>m.f===sel).map(m=>m.to)),king=inCheck(s.b,s.t)?s.b.indexOf(6*s.t):-1,gb=q('#gb');gb.innerHTML='';
 s.b.forEach((p,i)=>{const cell=document.createElement('button');cell.className='sq'+(((i>>3)+i)%2?' alt':'')+(last.includes(i)?' last':'')+(i===sel?' picked':'')+(targets.has(i)?(p?' grab':' target'):'')+(i===king?' king':'');
 cell.dataset.i=i;if(p)cell.innerHTML=icon(p);cell.onclick=()=>tap(i);gb.appendChild(cell)})}
-btn('#m',C.undo,()=>{if(busy||!hist.length)return;const h=hist.pop();s=h.s;last=h.last;seen=h.seen;sel=-1;over=false;promo=null;q('#pr').innerHTML='';q('#gs').textContent=G().you;draw()},'ghost');
+btn('#m',C.undo,()=>{if(busy||!hist.length)return;const h=hist.pop();s=h.s;last=h.last;seen=h.seen;sel=-1;over=false;promo=null;q('#pr').innerHTML='';q('#gs').textContent=who();draw()},'ghost');
 btn('#m',G().again,()=>chess(level),'ghost');draw()}
 
 nav.insertAdjacentHTML('beforeend','<button><i>☕</i><span></span></button>');
