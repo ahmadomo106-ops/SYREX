@@ -23,7 +23,7 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
-/** يفحص كل بضع ساعات إذا نزلت نسخة أحدث، ويبعت إشعار مرة وحدة لكل نسخة. */
+/** يفحص كل ربع ساعة تقريباً إذا نزلت نسخة أحدث، ويبعت إشعار مرة وحدة لكل نسخة. */
 public class UpdateJob extends JobService {
 
     private static final String BASE = "https://github.com/ahmadomo106-ops/SYREX/releases/download/khayt-latest/";
@@ -31,10 +31,11 @@ public class UpdateJob extends JobService {
 
     static void schedule(Context c) {
         JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
-        if (js.getPendingJob(1) != null) return;
-        js.schedule(new JobInfo.Builder(1, new ComponentName(c, UpdateJob.class))
+        js.cancel(1); // الجدولة القديمة (كل 6 ساعات)
+        if (js.getPendingJob(2) != null) return;
+        js.schedule(new JobInfo.Builder(2, new ComponentName(c, UpdateJob.class))
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                .setPeriodic(6 * 60 * 60 * 1000L)
+                .setPeriodic(15 * 60 * 1000L)
                 .setPersisted(true)
                 .build());
     }
