@@ -60,6 +60,13 @@ button,input{text-align:start}.go,.ghost,.top button,.avs button,.node,nav butto
 #splash img{position:absolute;left:0;top:10vh;width:100%;-webkit-mask-image:linear-gradient(#0000,#000 10%,#000 85%,#0000);animation:zoom 4s ease-out both}@keyframes zoom{from{transform:scale(1.12);opacity:0}}
 #splash .shade{position:absolute;inset:0;background:linear-gradient(#0000 60%,#05070d99 80%,#05070d)}
 #splash h1,#splash p,#splash .load{position:relative}#splash h1{margin:0;text-shadow:0 3px 14px #000}#splash p{color:#d6dbea;margin:4px 0 22px}
+nav button:nth-child(2){order:3}
+.gboard{display:grid;direction:ltr;margin:8px 0}
+.xo{grid-template-columns:repeat(3,1fr);gap:8px}.xo button{aspect-ratio:1;margin:0;padding:0;font-size:3.6rem;font-weight:900;text-align:center;line-height:1}.xo .cX{color:#f2b544}.xo .cO{color:#6fc3ff}
+.dama{grid-template-columns:repeat(8,1fr);border:6px solid #5a371c;border-radius:10px;overflow:hidden}
+.dama .sq{aspect-ratio:1;margin:0;padding:0;border:0;border-radius:0;background:#e7c690;display:grid;place-items:center;transform:none;min-width:0}.dama .sq.alt{background:#d4ac72}
+.dama .sq.last{box-shadow:inset 0 0 0 3px #ffffffaa}.dama .sq.target{background:#8fd39a}.dama .sq.picked{background:#ffe27a}.dama .sq.must{box-shadow:inset 0 0 0 4px #d63b32}
+.pc{width:78%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:1.1rem;line-height:1;box-shadow:0 3px 0 #0007,inset 0 0 0 3px #0002}.pc.me{background:#fffaf0;color:#b8860b}.pc.him{background:#23201f;color:#f2b544}
 #gift{position:fixed;inset:0;z-index:8;background:#000b;display:grid;place-items:center;padding:24px;text-align:center}#gift .card{width:100%;max-width:340px}
 .medals{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:2rem}.medals small{display:block;font-size:.7rem}.medals .off{filter:grayscale(1);opacity:.3}
 body,body.pop{--bg:#0e1d3a;--bg2:#213f72;--card:#182b52;--ink:#fff3dc;--mut:#aebbd6;--acc:#f2b544;--line:#2f477c}
@@ -190,7 +197,7 @@ if(!I18N[D.lang])D.lang='ar';
 const U=()=>I18N[D.lang],ltr=()=>D.lang!='ar',arrow=()=>ltr()?'▶':'◀';
 const caseAt=n=>{const b=A[n-1],x=(TR[D.lang]||{})[n];return x?{...b,t:x[0],s:x[1],p:x[2],e:b.e.map((e,i)=>[e[0],x[3][i]]),h:x[4],x:x[5]}:b};
 function applyLang(){const h=document.documentElement;h.lang=D.lang;h.dir=ltr()?'ltr':'rtl';document.title=U().title;
-[U().home,U().acct].forEach((t,i)=>nav.children[i].lastChild.textContent=t)}
+[U().home,U().acct,typeof GT!='undefined'&&nav.children[2]?GT[D.lang].tab:''].forEach((t,i)=>{if(nav.children[i])nav.children[i].lastChild.textContent=t})}
 const save=()=>{try{localStorage.rihla=JSON.stringify(D)}catch(e){}};
 const $=document.getElementById("app"),q=s=>$.querySelector(s),nav=document.getElementById("nav");
 const solved=()=>Object.keys(D.s).length,stars=()=>Object.values(D.s).reduce((a,b)=>a+b,0);
@@ -276,7 +283,94 @@ view(head(c.t)+(win?`<div class="stamp" style="color:#4fc58a">${U().solvedStamp}
 if(!win)btn("#m",U().retry,()=>play(n),"go");else if(n<A.length)btn("#m",`${U().next} ${arrow()}`,()=>play(n+1),"go");
 btn("#m",U().homeBtn,()=>home(n),"ghost")}
 scene()}
-btnNav(0,home);btnNav(1,account);applyLang();document.getElementById('sptitle').textContent=U().title;document.getElementById('sptag').textContent=U().tag;
+// ===== استراحة المحقق: XO والضامة الشامية =====
+const GT={ar:{tab:'استراحة',title:'استراحة المحقق ☕',xo:'إكس أو',dama:'الضامة الشامية',choose:'اختار مستوى الكمبيوتر',lv:['سهل','وسط','صعب'],you:'دورك',ai:'الكمبيوتر عم يفكر…',win:'ربحت! 🎉',lose:'ربح الكمبيوتر',draw:'تعادل',again:'🔁 لعبة جديدة',eat:'في أكلة، ولازم تاكل أكتر شي.',cap:'وصلت لحد عملات اليوم من الألعاب.',
+rules:'الحجر بيمشي خانة لقدام أو عالجنب. الأكل إجباري. اللي بيوصل آخر صف بيصير شيخ.'},
+en:{tab:'Break',title:"Detective's Break ☕",xo:'Tic-tac-toe',dama:'Damascene Dama',choose:'Choose the computer level',lv:['Easy','Medium','Hard'],you:'Your turn',ai:'Computer is thinking…',win:'You won! 🎉',lose:'The computer won',draw:'Draw',again:'🔁 New game',eat:'You must capture, and take as many as possible.',cap:"You reached today's coin limit from games.",
+rules:'A man moves one square forward or sideways. Capturing is compulsory. Reaching the last row makes a king.'},
+ku:{tab:'Bêhnvedan',title:'Bêhnvedana Dedektîf ☕',xo:'XO',dama:'Dama Şamî',choose:'Asta komputerê hilbijêre',lv:['Hêsan','Navîn','Zehmet'],you:'Dora te ye',ai:'Komputer difikire…',win:'Te bir! 🎉',lose:'Komputer bir',draw:'Wekhev',again:'🔁 Lîstikeke nû',eat:'Divê tu bixwî, û herî zêde bixwî.',cap:'Tu gihîştî sînorê zêrên îro yên lîstikan.',
+rules:'Kevir gavekê ber bi pêş an kêlekê ve diçe. Xwarin mecbûrî ye. Yê digihîje rêza dawî dibe şêx.'}};
+const G=()=>GT[D.lang];
+let gameId=0;
+const playing=(id)=>id===gameId&&!!q('.gboard');
+function reward(n){const day=new Date().toDateString();if(!D.gw||D.gw.day!==day)D.gw={day,sum:0};const gain=Math.min(n,100-D.gw.sum);D.gw.sum+=gain;D.c+=gain;save();return gain}
+function finish(res,coins){const gain=coins?reward(coins):0;sfx(res==='win'?'win':res==='lose'?'fail':'clue');
+q('#gs').innerHTML=`<b>${G()[res]}</b>${gain?` · +${gain} 🪙`:coins?`<br><small>${G().cap}</small>`:''}`}
+function games(){gameId++;view(`<h1>${G().title}</h1><div id="gl"></div>`,()=>home(current()),3);
+btn('#gl',`<i>❌⭕</i><span><b>${G().xo}</b></span>`,()=>levels('xo'),'lvl l0');
+btn('#gl',`<i>⚫⚪</i><span><b>${G().dama}</b></span>`,()=>levels('dama'),'lvl l1')}
+function levels(game){gameId++;view(`${head(G()[game])}<h3>${G().choose}</h3><div id="gl"></div>${game==='dama'?`<div class="card">${G().rules}</div>`:''}`,games);
+G().lv.forEach((t,i)=>btn('#gl',t,()=>(game==='xo'?xo:dama)(i),'go'))}
+
+// ----- XO -----
+const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const xoWin=b=>{for(const [a,c,d] of LINES)if(b[a]&&b[a]===b[c]&&b[a]===b[d])return b[a];return b.every(x=>x)?'=':null};
+function xoScore(b,turn){const w=xoWin(b);if(w)return w==='O'?1:w==='X'?-1:0;const s=[];for(let i=0;i<9;i++)if(!b[i]){b[i]=turn;s.push(xoScore(b,turn==='O'?'X':'O'));b[i]=''}return turn==='O'?Math.max(...s):Math.min(...s)}
+function xoMove(b,level){const free=b.map((v,i)=>v?-1:i).filter(i=>i>=0),rnd=a=>a[Math.random()*a.length|0];
+if(level===0)return rnd(free);
+if(level===1){for(const who of ['O','X'])for(const i of free){b[i]=who;const w=xoWin(b);b[i]='';if(w===who)return i}return rnd(free)}
+const sc=free.map(i=>{b[i]='O';const s=xoScore(b,'X');b[i]='';return s}),best=Math.max(...sc);return rnd(free.filter((i,k)=>sc[k]===best))}
+function xo(level){const id=++gameId,b=Array(9).fill('');let busy=false,over=false;
+view(`${head(G().xo+' · '+G().lv[level])}<p class="msg" id="gs">${G().you}</p><div class="gboard xo" id="gb"></div><div id="m"></div>`,()=>levels('xo'));
+const draw=()=>{q('#gb').innerHTML='';b.forEach((v,i)=>btn('#gb',v,()=>{if(busy||over||b[i])return;b[i]='X';draw();if(check())return;busy=true;q('#gs').textContent=G().ai;
+setTimeout(()=>{if(!playing(id))return;b[xoMove(b,level)]='O';busy=false;draw();if(!check())q('#gs').textContent=G().you},350)},'c'+v))};
+const check=()=>{const w=xoWin(b);if(!w)return false;over=true;const res=w==='X'?'win':w==='O'?'lose':'draw';finish(res,res==='win'?[2,5,15][level]:res==='draw'&&level===2?5:0);return true};
+btn('#m',G().again,()=>xo(level),'ghost');draw()}
+
+// ----- الضامة الشامية (قواعد الضامة التركية) -----
+// 1 حجر اللاعب، 2 شيخه، -1 و -2 للكمبيوتر. اللاعب تحت وبيمشي لفوق.
+const dStart=()=>Array.from({length:64},(_,i)=>{const r=i>>3;return r===1||r===2?-1:r===5||r===6?1:0});
+const DIRS=[[-1,0],[1,0],[0,-1],[0,1]];
+const inB=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
+function captures(b,from,p,last,out,path,cap){let found=false;const r=from>>3,c=from&7,side=Math.sign(p),king=Math.abs(p)===2;
+for(const [dr,dc] of DIRS){if(!king&&dr===side)continue;if(last&&dr===-last[0]&&dc===-last[1])continue;
+let y=r+dr,x=c+dc;if(king)while(inB(y,x)&&!b[y*8+x]){y+=dr;x+=dc}
+if(!inB(y,x)||Math.sign(b[y*8+x])!==-side)continue;const v=y*8+x;y+=dr;x+=dc;
+while(inB(y,x)&&!b[y*8+x]){const to=y*8+x,old=b[v];b[v]=0;b[from]=0;b[to]=p;found=true;
+captures(b,to,p,[dr,dc],out,[...path,to],[...cap,v]);b[to]=0;b[from]=p;b[v]=old;if(!king)break;y+=dr;x+=dc}}
+if(!found&&cap.length)out.push({path,cap})}
+function moves(b,side){const caps=[];for(let i=0;i<64;i++)if(Math.sign(b[i])===side)captures(b,i,b[i],null,caps,[i],[]);
+if(caps.length){const max=Math.max(...caps.map(m=>m.cap.length));return caps.filter(m=>m.cap.length===max)}
+const out=[];for(let i=0;i<64;i++){const p=b[i];if(Math.sign(p)!==side)continue;const king=Math.abs(p)===2;
+for(const [dr,dc] of DIRS){if(!king&&dr===side)continue;let y=(i>>3)+dr,x=(i&7)+dc;
+while(inB(y,x)&&!b[y*8+x]){out.push({path:[i,y*8+x],cap:[]});if(!king)break;y+=dr;x+=dc}}}return out}
+function apply(b,m){const n=b.slice(),from=m.path[0],to=m.path[m.path.length-1];let p=n[from];n[from]=0;m.cap.forEach(v=>n[v]=0);
+if(p===1&&to<8)p=2;if(p===-1&&to>=56)p=-2;n[to]=p;return n}
+function evalB(b){let s=0;for(let i=0;i<64;i++){const p=b[i];if(!p)continue;const r=i>>3;
+if(p===-1)s+=100+r*r*2;else if(p===1)s-=100+(7-r)*(7-r)*2;else s+=p<0?380:-380}return s}
+let deadline=0;
+function search(b,side,depth,alpha,beta){const ms=moves(b,side);if(!ms.length)return side<0?-100000-depth:100000+depth;
+if(Date.now()>deadline)throw 0;if(depth<=0&&!(ms[0].cap.length&&depth>-6))return evalB(b);
+if(side<0){for(const m of ms){alpha=Math.max(alpha,search(apply(b,m),1,depth-1,alpha,beta));if(alpha>=beta)break}return alpha}
+for(const m of ms){beta=Math.min(beta,search(apply(b,m),-1,depth-1,alpha,beta));if(alpha>=beta)break}return beta}
+function best(b,level){const ms=moves(b,-1);if(ms.length<2)return ms[0];
+if(level===0&&Math.random()<.35)return ms[Math.random()*ms.length|0];
+const max=[2,4,8][level];deadline=Date.now()+1400;let pick=ms[0];
+try{for(let d=1;d<=max;d++){let top=-1e9,list=[];for(const m of ms){const s=search(apply(b,m),1,d-1,top-1,1e9);if(s>top){top=s;list=[m]}else if(s===top)list.push(m)}
+pick=list[Math.random()*list.length|0]}}catch(e){if(e!==0)throw e}return pick}
+function dResult(b,side,quiet){if(!moves(b,side).length)return side===1?'lose':'win';
+const a=b.filter(x=>x>0),c=b.filter(x=>x<0);if(quiet>=50||(a.length===1&&c.length===1&&a[0]===2&&c[0]===-2))return 'draw';return null}
+function dama(level){const id=++gameId;let b=dStart(),path=[],turn=1,quiet=0,over=false,lastMove=[];
+view(`${head(G().dama+' · '+G().lv[level])}<p class="msg" id="gs">${G().you}</p><div class="gboard dama" id="gb"></div><p class="sub" id="cnt"></p><div id="m"></div>`,()=>levels('dama'));
+const after=(m,side)=>{quiet=m.cap.length||Math.abs(b[m.path[0]])===1?0:quiet+1;b=apply(b,m);lastMove=m.path;sfx(m.cap.length?'coin':'tap');turn=-side;path=[];
+const res=dResult(b,turn,quiet);draw();if(res){over=true;finish(res,res==='win'?[10,20,35][level]:0);return true}return false};
+function tap(i){if(over||turn!==1)return;const ms=moves(b,1);
+const next=path.length?ms.filter(m=>path.every((s,k)=>m.path[k]===s)&&m.path[path.length]===i):[];
+if(next.length){path.push(i);const done=next.find(m=>m.path.length===path.length);
+if(!done){draw();return}if(after(done,1))return;q('#gs').textContent=G().ai;
+setTimeout(()=>{if(!playing(id))return;if(!after(best(b,level),-1))q('#gs').textContent=G().you},450);return}
+if(b[i]>0){if(ms.some(m=>m.path[0]===i)){path=[i];q('#gs').textContent=G().you}else if(ms.length&&ms[0].cap.length)q('#gs').textContent=G().eat;else path=[];draw()}}
+function draw(){const ms=turn===1&&!over?moves(b,1):[],must=ms.length&&ms[0].cap.length;
+const live=path.length?ms.filter(m=>path.every((s,k)=>m.path[k]===s)):[],targets=new Set(live.map(m=>m.path[path.length]));
+let show=b;if(path.length>1){const m=live[0];show=b.slice();show[path[path.length-1]]=show[path[0]];show[path[0]]=0;m.cap.slice(0,path.length-1).forEach(v=>show[v]=0)}
+const gb=q('#gb');gb.innerHTML='';show.forEach((p,i)=>{const cell=document.createElement('button');
+cell.className='sq'+(((i>>3)+i)%2?' alt':'')+(targets.has(i)?' target':'')+(path.length&&i===path[path.length-1]?' picked':'')+(lastMove.includes(i)?' last':'')+(must&&!path.length&&ms.some(m=>m.path[0]===i)?' must':'');
+cell.dataset.i=i;if(p)cell.innerHTML=`<span class="pc ${p>0?'me':'him'}">${Math.abs(p)===2?'★':''}</span>`;cell.onclick=()=>tap(i);gb.appendChild(cell)});
+q('#cnt').textContent=`⚪ ${b.filter(x=>x>0).length}  ·  ⚫ ${b.filter(x=>x<0).length}`}
+btn('#m',G().again,()=>dama(level),'ghost');draw()}
+
+nav.insertAdjacentHTML('beforeend','<button><i>☕</i><span></span></button>');
+btnNav(0,home);btnNav(1,account);btnNav(2,games);applyLang();document.getElementById('sptitle').textContent=U().title;document.getElementById('sptag').textContent=U().tag;
 function btnNav(i,f){nav.children[i].onclick=()=>f()}
 save();
 const sp=document.getElementById('splash'),go=()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),500);home(current())};nav.hidden=true;let gone=false;const once=()=>{if(!gone){gone=true;go()}};sp.onclick=once;setTimeout(once,3000);
