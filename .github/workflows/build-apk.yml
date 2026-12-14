@@ -5,6 +5,8 @@ on:
     branches: [khayt]
   workflow_dispatch:
 
+concurrency: khayt-release
+
 permissions:
   contents: write
 
@@ -33,11 +35,22 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk Rihlat-Al-Muhaqqiq.apk
           cp Rihlat-Al-Muhaqqiq.apk khayt.apk
           echo "{\"code\": $((100 + GITHUB_RUN_NUMBER))}" > version.json
+      # نحفظ عدد التنزيلات قبل استبدال الملفات، لأن العدّاد يرجع صفر
+      - name: Keep download total
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          rel=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/khayt-latest")
+          total=$(echo "$rel" | jq '((.body // "") | (capture("previous:(?<n>[0-9]+)").n | tonumber) // 0) + ([.assets[] | select(.name | endswith(".apk")) | .download_count] | add // 0)')
+          echo "TOTAL=$total" >> "$GITHUB_ENV"
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: khayt-latest
           name: رحلة المحقق
-          body: ملف APK للعبة رحلة المحقق
+          body: |
+            ملف APK للعبة رحلة المحقق
+            <!-- previous:${{ env.TOTAL }} -->
           files: |
             Rihlat-Al-Muhaqqiq.apk
             khayt.apk

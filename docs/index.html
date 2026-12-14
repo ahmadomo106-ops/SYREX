@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>عدّاد التنزيلات</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#10141f;color:#f4ead2;font-family:sans-serif;text-align:center}
+#n{font-size:96px;font-weight:bold;color:#e0b354}
+</style>
+<div>التنزيلات</div>
+<div id="n">…</div>
+<div id="m">رحلة المحقق</div>
+<script>
+fetch('https://api.github.com/repos/ahmadomo106-ops/SYREX/releases/tags/khayt-latest',{cache:'no-store'})
+  .then(r=>{if(!r.ok)throw 0;return r.json()})
+  .then(j=>{
+    const before=Number((/previous:(\d+)/.exec(j.body||'')||[0,0])[1]);
+    const now=j.assets.filter(a=>a.name.endsWith('.apk')).reduce((s,a)=>s+a.download_count,0);
+    document.getElementById('n').textContent=before+now;
+  })
+  .catch(()=>{document.getElementById('n').textContent='—';document.getElementById('m').textContent='ما قدرت جيب العدد، جرّب بعد شوي'});
+</script>
+</html>
