@@ -27,10 +27,10 @@ jobs:
           if [ -z "$KEY" ]; then echo "::error::Secret KHAYT_KEYSTORE_B64 is missing"; exit 1; fi
           echo "$KEY" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/khayt.keystore"
           echo "KHAYT_KEYSTORE=$RUNNER_TEMP/khayt.keystore" >> "$GITHUB_ENV"
-      - run: gradle assembleDebug --no-daemon
+      - run: gradle assembleRelease --no-daemon
       # khayt.apk يبقى حتى لا تنكسر الروابط القديمة
       - run: |
-          cp app/build/outputs/apk/debug/app-debug.apk Rihlat-Al-Muhaqqiq.apk
+          cp app/build/outputs/apk/release/app-release.apk Rihlat-Al-Muhaqqiq.apk
           cp Rihlat-Al-Muhaqqiq.apk khayt.apk
           echo "{\"code\": $((100 + GITHUB_RUN_NUMBER))}" > version.json
       - uses: softprops/action-gh-release@v2
