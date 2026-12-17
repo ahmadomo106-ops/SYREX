@@ -95,6 +95,17 @@ nav button.on{color:#f2b544;font-weight:800;background:#f2b54418}nav button.on i
 .avs{display:flex;gap:6px;justify-content:center}.avs button{width:48px;height:48px;padding:2px;margin:8px 0;border-radius:50%}.avs svg{width:100%;height:100%}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats .card{margin:0;text-align:center}.stats b{display:block;font-size:1.7rem;color:var(--acc)}
 .rk{display:flex;justify-content:space-between}.rk.off{opacity:.45}
+nav button:nth-child(3){order:2}nav button:nth-child(4){order:1}
+.avb{display:inline-block;border-radius:50%;line-height:0}.avb svg{width:96px;height:96px;display:block}.si .avb svg{width:64px;height:64px}
+.fr-bronze{box-shadow:0 0 0 4px #b9773b,0 0 14px #e0a46a99}.fr-silver{box-shadow:0 0 0 4px #aeb7c6,0 0 14px #e6ebf599}.fr-gold{box-shadow:0 0 0 4px #e0a21b,0 0 16px #ffd66bcc}.fr-ruby{box-shadow:0 0 0 4px #c2243a,0 0 14px #ff6b81aa}.fr-emerald{box-shadow:0 0 0 4px #1f9d6b,0 0 14px #5be3aaaa}
+.ttl{color:var(--acc);font-weight:800;min-height:1.4em}.avs{flex-wrap:wrap}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.seg button{text-align:center;padding:8px 2px;font-size:.85rem;margin:0}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.si{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;margin:0;padding:12px 8px;min-height:104px}.si svg{width:64px;height:auto}.si small{color:var(--mut)}
+.ptm{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px;margin:6px 0}.ptm b{font-size:1.4rem;color:var(--acc)}.ptm b.low{color:var(--acc2);animation:pulse2 1s infinite}@keyframes pulse2{50%{opacity:.4}}
+.lp{background:linear-gradient(135deg,#3b2a6b,#150f33)}.pshield{flex:none;display:grid;place-items:center;width:60px}.lvl.lp b{font-size:1.2rem}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000d;color:#fff;padding:10px 18px;border-radius:20px;z-index:9;font-size:.95rem;max-width:90%;text-align:center}
+textarea.code{width:100%;font:.78rem/1.4 monospace;direction:ltr;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:10px;resize:none}
+.shl{text-align:center}.shrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}.shname{width:100%;font:inherit;font-weight:800;text-align:center;background:var(--card);color:var(--ink);border:2px dashed var(--line);border-radius:14px;padding:10px}
 </style></head><body><div id="splash"><img src="cover.jpg" alt=""><div class="shade"></div><h1 id="sptitle"></h1><p id="sptag"></p><div class="load"><div></div></div></div>
 <main id="app"></main><nav id="nav"><button><i>🏠</i>الرئيسية</button><button><i>🕵️</i>حسابي</button></nav><script>
 // كل قضية: t العنوان، s القصة، p المشتبهين [الاسم، الإفادة]، e الأدلة [رمز، نص]، k رقم المجرم، v رقم الدليل الفاضح، h تلميح، x الحل
@@ -259,11 +270,11 @@ const y=new Date(d);y.setDate(y.getDate()-1);const streak=D.day==day(y)?(D.strea
 const o=document.createElement('div');o.id='gift';o.innerHTML=`<div class="card"><div style="font-size:3.5rem">🎁</div><h2>${U().gift}</h2><p>${streak} ${U().streak}<br><b style="font-size:1.6rem;color:var(--acc)">+${prize} 🪙</b></p><button class="go">${U().claim}</button></div>`;
 o.querySelector('button').onclick=()=>{D.day=day(d);D.streak=streak;D.c+=prize;save();o.remove();sfx('coin');home(current())};document.body.appendChild(o)}
 function account(){const xp=stars()*10+solved()*20,lv=Math.floor(xp/200)+1,n=solved();const next=RANKS.find(r=>r[0]>n);
-view(`<div class="gear"><button id="gear" aria-label="${U().settings}">⚙️</button></div><div class="card me">${face(D.av)}<br><input id="nm" maxlength="18" aria-label="اسم المحقق"><div class="avs" id="av"></div><b style="color:var(--acc)">🎖️ ${rank()}</b><br>${U().level} ${lv} · ${xp%200}/200 ${U().pts}<div class="bar"><div style="width:${xp%200/2}%"></div></div>${next?`<small>${U().left} ${next[0]-n} ${U().toRank} «${U().rk[RANKS.indexOf(next)]}»</small>`:'<small>${U().top}</small>'}</div>
+view(`<div class="gear"><button id="gear" aria-label="${U().settings}">⚙️</button></div><div class="card me">${avatarBox(D.av)}<br><input id="nm" maxlength="18" aria-label="اسم المحقق"><div class="ttl">${D.eq.ti?PU().ti[D.eq.ti.slice(3)]:''}</div><div class="avs" id="av"></div><b style="color:var(--acc)">🎖️ ${rank()}</b><br>${U().level} ${lv} · ${xp%200}/200 ${U().pts}<div class="bar"><div style="width:${xp%200/2}%"></div></div>${next?`<small>${U().left} ${next[0]-n} ${U().toRank} «${U().rk[RANKS.indexOf(next)]}»</small>`:'<small>${U().top}</small>'}</div>
 <div class="stats"><div class="card"><b>${n}</b>${U().solved}</div><div class="card"><b>${stars()}</b>${U().stars}</div><div class="card"><b>${Object.values(D.s).filter(x=>x==3).length}</b>${U().perfect}</div><div class="card"><b>${xp}</b>${U().points}</div></div>
 <h3>${U().medals}</h3><div class="card medals">${BOSS.map((c,i)=>`<span class="${D.s[i*10+10]?'':'off'}">🏅<small>${i*10+10}</small></span>`).join('')}</div><div class="card rk"><b>${U().balance}</b><span>${D.c} ${U().coins}</span></div><h3>${U().ranks}</h3>${RANKS.map(r=>`<div class="card rk ${n>=r[0]?'':'off'}"><b>${n>=r[0]?'🏅':'🔒'} ${U().rk[RANKS.indexOf(r)]}</b><span>${r[0]} ${U().levels}</span></div>`).join('')}`,()=>home(current()),2);
-const inp=q('#nm');q('#gear').onclick=settings;inp.value=D.name=='المحقق'?U().detective:D.name;inp.oninput=()=>{D.name=inp.value;save()};
-[0,1,2,3,5].forEach(i=>btn('#av',face(i),()=>{D.av=i;save();const y=scrollY;account();scrollTo(0,y)},D.av==i?'sel':''))}
+const inp=q('#nm');q('#gear').onclick=settings;accountExtras();inp.value=D.name=='المحقق'?U().detective:D.name;inp.oninput=()=>{D.name=inp.value;save()};
+[0,1,2,3,5,...ownedAv()].forEach(i=>btn('#av',avatar(i),()=>{D.av=i;save();const y=scrollY;account();scrollTo(0,y)},D.av===i?'sel':''))}
 function settings(){view(`${head(U().settings)}<h3>${U().lang}</h3><div id="lg"></div><h3>🎧</h3><div id="set"></div>`,account);
 [['ar','العربية'],['en','English'],['ku','Kurdî']].forEach(([k,t])=>btn('#lg',t,()=>{D.lang=k;save();applyLang();settings()},D.lang==k?'sel':''));
 [['mus','music'],['sfx','sfx']].forEach(([k,t])=>btn('#set',`${U()[t]}: ${D[k]?U().on:U().off}`,()=>{D[k]=!D[k];save();music();settings()},D[k]?'sel':''))}
@@ -460,8 +471,218 @@ cell.dataset.i=i;if(p)cell.innerHTML=icon(p);cell.onclick=()=>tap(i);gb.appendCh
 btn('#m',C.undo,()=>{if(busy||!hist.length)return;const h=hist.pop();s=h.s;last=h.last;seen=h.seen;sel=-1;over=false;promo=null;q('#pr').innerHTML='';q('#gs').textContent=who();draw()},'ghost');
 btn('#m',G().again,()=>chess(level),'ghost');draw()}
 
+// ===== تحديث: قسم المحترف + المتجر + الدرع + رمز النسخة الاحتياطية =====
+D.own=D.own||[];D.eq=D.eq||{ti:null,fr:null};D.sh=D.sh||{sp:'classic',em:'🔍',bd:'plain',nm:''};D.pro=D.pro||{r:{},run:null};
+const PU=()=>P18N[D.lang]||P18N.ar;
+const P18N={
+ar:{tab:'محترف',title:'قسم المحترف 🛡️',intro:'قضايا صعبة جداً، لكل قضية وقت محدد. حلّها بدون أخطاء وبسرعة لتكسب درعاً أعلى.',
+how:'⭐ التقييم: بتبدأ بـ 3 نقاط، وبتخسر نقطة لكل خطأ ولكل تلميح، ونقطة إذا بقي أقل من ربع الوقت.<br>3 = ممتاز 🥇 · 2 = جيد جداً 🥈 · 1 = جيد 🥉<br>⏸️ العدّاد بيتوقف إذا طلعت من القضية.',
+pickN:'اختار 3 أدلة',weekly:'قضية جديدة كل أسبوع',best:'أفضل تقييم',notSolved:'لم تُحل بعد',resume:'متابعة',timeUp:'انتهى الوقت ⏰',noTries:'خلصت محاولاتك',tryAgain:'🔁 جرّب من جديد',improve:'🔁 حسّن تقييمك',back:'قسم المحترف',
+rt:['','جيد','جيد جداً','ممتاز'],time:'الوقت',reward:'مكافأة',stamp:'انحلّت',fail:'فلت!',
+store:'المتجر',tabs:{av:'أفاتار',ti:'ألقاب',fr:'إطارات',sh:'الدرع'},buy:'اشتري',use:'استخدم',inuse:'✓ مستخدم',off:'إزالة',preview:'معاينة',snUnlock:'فتح تسمية الدرع',snName:'اسم الدرع',shapes:'الشكل',emblems:'الشعار',borders:'الحدود',
+ti:{t1:'صياد الكذابين',t2:'عين الصقر',t3:'سيد الأدلة',t4:'محقق الليل',t5:'الأسطورة'},
+shields:'🛡️ دروعي',noShield:'لسا ما في دروع. حل قضية من قسم المحترف.',goPro:'روح لقسم المحترف',
+bk:'رمز النسخة الاحتياطية 💾',bkT:'💾',saveProg:'احفظ تقدمي',restoreProg:'استرجع تقدمي',copy:'نسخ',share:'مشاركة',copied:'تم النسخ ✅',paste:'الصق الرمز هنا',bad:'الرمز غير صحيح',
+sure:'هذا الرمز رح يستبدل تقدمك الحالي. متأكد؟',yes:'نعم، استرجع',no:'إلغاء',restored:'تم الاسترجاع ✅',warn:'احفظ الرمز بمكان آمن. أي شخص معه الرمز بيقدر يسترجع تقدمك.',nudge:'💾 احفظ تقدمك لتسترجعو إذا بدّلت هاتفك',now:'الحالي',inCode:'بالرمز',lv:'مرحلة'},
+en:{tab:'Pro',title:'Pro Section 🛡️',intro:'Very hard cases, each with a time limit. Solve them fast and without mistakes to earn a higher shield.',
+how:'⭐ Rating: you start with 3 points and lose one for each mistake, one for using a hint, and one if less than a quarter of the time is left.<br>3 = Excellent 🥇 · 2 = Very good 🥈 · 1 = Good 🥉<br>⏸️ The timer pauses when you leave the case.',
+pickN:'Pick 3 clues',weekly:'A new case every week',best:'Best rating',notSolved:'Not solved yet',resume:'Continue',timeUp:"Time's up ⏰",noTries:'You ran out of attempts',tryAgain:'🔁 Try again',improve:'🔁 Improve your rating',back:'Pro section',
+rt:['','Good','Very good','Excellent'],time:'Time',reward:'Reward',stamp:'SOLVED',fail:'ESCAPED',
+store:'Store',tabs:{av:'Avatars',ti:'Titles',fr:'Frames',sh:'Shield'},buy:'Buy',use:'Use',inuse:'✓ In use',off:'Remove',preview:'Preview',snUnlock:'Unlock shield naming',snName:'Shield name',shapes:'Shape',emblems:'Emblem',borders:'Border',
+ti:{t1:'Liar Hunter',t2:'Hawk Eye',t3:'Master of Clues',t4:'Night Detective',t5:'The Legend'},
+shields:'🛡️ My shields',noShield:'No shields yet. Solve a case in the Pro section.',goPro:'Go to Pro section',
+bk:'Backup code 💾',bkT:'💾',saveProg:'Save my progress',restoreProg:'Restore my progress',copy:'Copy',share:'Share',copied:'Copied ✅',paste:'Paste the code here',bad:'Invalid code',
+sure:'This code will replace your current progress. Sure?',yes:'Yes, restore',no:'Cancel',restored:'Restored ✅',warn:'Keep the code somewhere safe. Anyone who has it can restore your progress.',nudge:'💾 Save your progress so you can restore it if you change phones',now:'Current',inCode:'In code',lv:'levels'},
+ku:{tab:'Profesyonel',title:'Beşa Profesyonel 🛡️',intro:'Bûyerên pir dijwar, her yek bi demeke diyarkirî. Bêyî xeletî û zû çareser bike da ku mertalek bilindtir bi dest bixî.',
+how:'⭐ Nirxandin: bi 3 xalan dest pê dikî; ji bo her xeletî û her alîkariyê xalek winda dikî, û xalek jî heke ji çaryeka demê kêmtir bimîne.<br>3 = Bêkêmasî 🥇 · 2 = Pir baş 🥈 · 1 = Baş 🥉<br>⏸️ Dema tu ji bûyerê derkevî, demjimêr radiweste.',
+pickN:'Sê delîlan hilbijêre',weekly:'Her hefte bûyereke nû',best:'Nirxandina herî baş',notSolved:'Hê nehatiye çareserkirin',resume:'Berdewam bike',timeUp:'Dem qediya ⏰',noTries:'Hewldanên te qediyan',tryAgain:'🔁 Dîsa biceribîne',improve:'🔁 Nirxandina xwe baştir bike',back:'Beşa profesyonel',
+rt:['','Baş','Pir baş','Bêkêmasî'],time:'Dem',reward:'Xelat',stamp:'ÇARESER BÛ',fail:'REVÎ!',
+store:'Dikan',tabs:{av:'Avatar',ti:'Sernav',fr:'Çarçove',sh:'Mertal'},buy:'Bikire',use:'Bikar bîne',inuse:'✓ Tê bikaranîn',off:'Rake',preview:'Pêşdîtin',snUnlock:'Navlêkirina mertalê veke',snName:'Navê mertalê',shapes:'Form',emblems:'Nîşan',borders:'Qerax',
+ti:{t1:'Nêçîrvanê Derewkaran',t2:'Çavê Baz',t3:'Mîrê Delîlan',t4:'Dedektîfê Şevê',t5:'Efsane'},
+shields:'🛡️ Mertalên min',noShield:'Hê mertal tune ne. Bûyereke beşa profesyonel çareser bike.',goPro:'Biçe beşa profesyonel',
+bk:'Koda yedekê 💾',bkT:'💾',saveProg:'Pêşketina min tomar bike',restoreProg:'Pêşketina min vegerîne',copy:'Kopî bike',share:'Parve bike',copied:'Hat kopîkirin ✅',paste:'Kodê li vir bixe',bad:'Kod nederbasdar e',
+sure:'Ev kod wê pêşketina te ya heyî biguherîne. Piştrast î?',yes:'Erê, vegerîne',no:'Betal bike',restored:'Hat vegerandin ✅',warn:'Kodê li cihekî ewle biparêze. Yê kodê hebe dikare pêşketina te vegerîne.',nudge:'💾 Pêşketina xwe tomar bike da ku gava têlefonê biguherînî vegerînî',now:'Niha',inCode:'Di kodê de',lv:'qonax'}};
+
+// ----- القضايا الصعبة (محترف) -----
+const PRO=[{id:'p1',time:420,k:[2,3],v:[0,1,2],em:['🧴','🚪','📲','📞','🎫','🧾','🔌','📓','👞'],
+ar:{t:'لوحة الخان المفقودة',s:'بخان بالشام القديمة، اختفت لوحة نادرة من قاعة العرض ليلة الخميس، قبل المزاد بيوم. القاعة كانت مقفلة، والإنذار انقطع عشرين دقيقة. والشرطة متأكدة إنو اتنين تعاونوا.',
+p:[['سليم (المدير)','قفلت قاعة العرض الساعة 9، وبقيت بمكتبي أراجع الحسابات لحد 10. ونسختي من مفتاح الباب الداخلي ما فارقت جيبتي.'],
+['رنا (موظفة المعرض)','خلّصت دوامي 8:30 وطلعت عالبيت بالباص.'],
+['أبو خالد (حارس الليل)','مشيت جولاتي بوقتها وما شفت حدا. لما انقطع الإنذار 9:40 رحت لعلبة الكهربا بالساحة، وضليت هناك لحد ما رجّعتو.'],
+['جميل (المرمّم)','كنت بالمشغل ورا القاعة من 8 لحد 10:15 عم شتغل على لوحة تانية، وما فتحت باب القاعة أبداً.'],
+['وليد (تاجر التحف)','شفت اللوحة 8:45 وطلعت من الخان 9 بالضبط، وركبت أجرة.'],
+['نادين (مندوبة التأمين)','جيت الصبح لتقييم اللوحة وطلعت الظهر، وما رجعت.']],
+e:['قطعة قماش مبلولة بمحلول التنظيف الخاص بالمشغل، لقيوها وراء الإطار الفاضي بقاعة العرض. هالمحلول ما موجود إلا بالمشغل.',
+'قفل الباب الداخلي بين المشغل وقاعة العرض سليم وما عليه أي أثر كسر، يعني انفتح بمفتاح. للباب نسختين بس: وحدة مع المدير سليم ووحدة مع المرمّم جميل.',
+'سجل البوابة الخلفية الإلكترونية: انفتحت الساعة 9:45 ببطاقة حارس الليل أبو خالد.',
+'سجل خط المكتب: سليم كان بمكالمة متواصلة مع مورّد من 9:30 لـ 10:05، والخط ثابت بمكتبو.',
+'تذكرة باص رنا مختومة 8:37 مساءً من موقف قريب من الخان.',
+'إيصال سيارة أجرة: وليد نزل عند باب توما الساعة 9:12.',
+'لوحة الإنذار: انفصل الإنذار 9:40 من علبة الكهربا بالساحة، ورجع اشتغل 9:58.',
+'دفتر الزوار: نادين وقّعت دخول 11:00 صباحاً وخروج 12:15 ظهراً.',
+'آثار حذاء مقاس 43 بتراب الساحة قرب العلبة، بس الأرض مليانة آثار ناس كتير من النهار.'],
+h:'دوّر مين كان معو مفتاح الباب الداخلي، ومين مكالمتو الطويلة بتبعدو عن الحادثة. بعدين دقق بالحارس.',
+x:'المرمّم جميل فتح الباب الداخلي بمفتاحو وسحب اللوحة، والحارس أبو خالد قطع الإنذار وفتح البوابة الخلفية ببطاقتو. باقي المشتبهين عندهم أدلة بتبعدهن عن مكان الحادثة.'},
+en:{t:'The Missing Khan Painting',s:'In an old Damascus khan, a rare painting vanished from the exhibition hall on Thursday night, a day before the auction. The hall was locked and the alarm went down for twenty minutes. The police are sure two people worked together.',
+p:[['Salim (manager)','I locked the exhibition hall at 9 and stayed in my office going over the accounts until 10. My copy of the inner door key never left my pocket.'],
+['Rana (gallery clerk)','My shift ended at 8:30 and I took the bus home.'],
+['Abu Khaled (night guard)','I did my rounds on time and saw nobody. When the alarm dropped at 9:40 I went to the fuse box in the courtyard and stayed there until I switched it back on.'],
+['Jamil (restorer)','I was in the workshop behind the hall from 8 until 10:15, working on another painting, and I never opened the hall door.'],
+['Walid (antiques dealer)','I saw the painting at 8:45 and left the khan at exactly 9, then took a taxi.'],
+['Nadine (insurance agent)','I came in the morning to appraise the painting and left at noon. I never came back.']],
+e:["A cloth soaked in the workshop's special cleaning solvent was found behind the empty frame in the hall. That solvent exists only in the workshop.",
+'The lock on the inner door between the workshop and the hall is intact, with no sign of force, so it was opened with a key. There are only two copies: manager Salim has one and restorer Jamil has the other.',
+"Electronic back-gate log: it was opened at 9:45 with night guard Abu Khaled's card.",
+'Office line record: Salim was on a continuous call with a supplier from 9:30 to 10:05, on a fixed line in his office.',
+"Rana's bus ticket is stamped 8:37 pm, from a stop near the khan.",
+'Taxi receipt: Walid got out at Bab Touma at 9:12.',
+'Alarm panel: the alarm was cut at 9:40 from the courtyard fuse box and came back on at 9:58.',
+"Visitors' book: Nadine signed in at 11:00 am and out at 12:15 pm.",
+"Size 43 shoe prints in the courtyard dirt near the fuse box, but the ground is full of many people's prints from the day."],
+h:'Find out who had a key to the inner door, and whose long phone call keeps them away from the scene. Then look closely at the guard.',
+x:'Restorer Jamil opened the inner door with his own key and took the painting, while guard Abu Khaled cut the alarm and opened the back gate with his card. The other suspects have evidence placing them away from the scene.'},
+ku:{t:'Wêneyê Windabûyî yê Xanê',s:'Li xanekî li Şamê ya kevn, wêneyekî kêmdîtî êvara Pêncşemê ji salona pêşangehê winda bû, rojek beriya mezadê. Salon girtî bû û alarm bîst deqeyan qut bû. Polîs piştrast e ku du kes bi hev re kar kirine.',
+p:[['Selîm (rêveber)','Min saet 9 salona pêşangehê girt û heta 10 li ofîsa xwe hesab kontrol kirin. Kopiya min a mifteya deriyê navxweyî di bêrika min de ma.'],
+['Rana (karmenda pêşangehê)','Dema xebata min saet 8:30 qediya û ez bi otobusê çûm malê.'],
+['Ebû Xalid (nobedarê şevê)','Gerên xwe yên nobedariyê bi dem kirin û min kes nedît. Gava alarm saet 9:40 qut bû, ez çûm qutiya elektrîkê ya hewşê û heta ku min dîsa vekir li wir mam.'],
+['Cemîl (restorator)','Ez ji saet 8 heta 10:15 li atolyeya li pişt salonê bûm, ji bo wêneyeke din dixebitîm, û min qet deriyê salonê venekir.'],
+['Welîd (bazirganê kevnar)','Min wêne saet 8:45 dît û saet 9 tam ji xanê derketim û bi taksiyê çûm.'],
+['Nadîn (nûnera bîmeyê)','Ez sibehê hatim ku wêne binirxînim û nîvro çûm, û ez venegeriyam.']],
+e:['Perçeyek qumaş bi şilava paqijkirinê ya taybet a atolyeyê şil, li pişt çarçoveya vala di salonê de hat dîtin. Ev şilav tenê li atolyeyê heye.',
+'Qufla deriyê navxweyî yê di navbera atolyeyê û salonê de saxlem e û şopa şikandinê tune, yanî bi mifteyê hatiye vekirin. Tenê du kopiyên wî hene: yek li rêveber Selîm û yek li restorator Cemîl.',
+'Tomara deriyê paşîn ê elektronîk: saet 9:45 bi karta Ebû Xalid a nobedar vebû.',
+'Tomara xeta ofîsê: Selîm ji 9:30 heta 10:05 bi dabînkerekî re di têlefonê de bû, û xet li ofîsa wî sabît e.',
+'Bilêta otobusa Rana saet 8:37 ya êvarê hatiye mohrkirin, ji rawestgeheke nêzîkî xanê.',
+'Fatûra taksiyê: Welîd saet 9:12 li Bab Tûma daket.',
+'Panela alarmê: alarm saet 9:40 ji qutiya elektrîkê ya hewşê hat qutkirin û saet 9:58 dîsa xebitî.',
+'Defterê mêvanan: Nadîn saet 11:00 ya sibehê têketin û saet 12:15 derketin îmze kiriye.',
+'Şopên pêlavê yên mezinahiya 43 li ser axa hewşê li nêzî qutiyê, lê erd bi roj bi şopên gelek kesan tije ye.'],
+h:'Bibîne kê mifteya deriyê navxweyî hebû û têlefona dirêj kê ji bûyerê dûr dixe. Paşê baş li nobedar binêre.',
+x:'Restorator Cemîl bi mifteya xwe deriyê navxweyî vekir û wêne bir, û nobedar Ebû Xalid alarm qut kir û deriyê paşîn bi karta xwe vekir. Ji bo yên din delîl hene ku wan ji cihê bûyerê dûr dixin.'}}];
+const caseP=b=>{const t=b[D.lang]||b.ar;return {t:t.t,s:t.s,p:t.p,e:b.em.map((m,i)=>[m,t.e[i]]),h:t.h,x:t.x}};
+
+// ----- الدرع -----
+const TIER=[null,{a:'#b9773b',b:'#eebb86',c:'#6b3f17'},{a:'#9aa6b8',b:'#eef2fa',c:'#4f5a6b'},{a:'#d9a21b',b:'#ffe58f',c:'#7a5200'}];
+const SHP={classic:'M50 6L90 18V58C90 86 66 106 50 114C34 106 10 86 10 58V18Z',round:'M50 6C78 6 94 26 94 56C94 88 72 106 50 114C28 106 6 88 6 56C6 26 22 6 50 6Z',pointed:'M50 4L92 24L84 70L50 116L16 70L8 24Z'};
+function shieldSVG(tier,size,o){o=o||D.sh;const T=TIER[tier]||TIER[1],d=SHP[o.sp]||SHP.classic,id='g'+Math.random().toString(36).slice(2,8);
+const sc=k=>`transform="translate(50 60) scale(${k}) translate(-50 -60)"`;
+return `<svg viewBox="0 0 100 120" width="${size}" height="${Math.round(size*1.2)}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${T.b}"/><stop offset="1" stop-color="${T.a}"/></linearGradient></defs><path d="${d}" fill="url(#${id})" stroke="${T.c}" stroke-width="4" stroke-linejoin="round"/>`
++(o.bd=='double'?`<path d="${d}" ${sc(.82)} fill="none" stroke="${T.c}" stroke-width="2.5"/>`:o.bd=='ornate'?`<path d="${d}" ${sc(.86)} fill="none" stroke="${T.c}" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/><path d="${d}" ${sc(.74)} fill="none" stroke="${T.c}" stroke-width="1.5"/>`:'')
++`<text x="50" y="66" font-size="34" text-anchor="middle" dominant-baseline="middle">${o.em}</text></svg>`}
+const bestTier=()=>Math.max(0,...Object.values(D.pro.r));
+
+// ----- الأفاتارات بالإكسسوارات -----
+const ACC={hat:'<ellipse cx="32" cy="19" rx="23" ry="4.5" fill="#3b2a1e"/><path d="M20 19c0-12 24-12 24 0z" fill="#4a3426"/><rect x="20" y="16" width="24" height="3.5" fill="#c98a2b"/>',
+gls:'<g fill="#9fd0ff44" stroke="#111" stroke-width="1.8"><circle cx="26" cy="33" r="5.5"/><circle cx="38" cy="33" r="5.5"/></g><path d="M31.5 33h1" stroke="#111" stroke-width="1.8"/>',
+cap:'<path d="M15 25c2-12 32-12 34 0z" fill="#51606e"/><path d="M13 25h24c7 0 7 3.5 0 3.5H13z" fill="#38434d"/>',
+scf:'<path d="M17 49c9 7 21 7 30 0l2 6c-11 7-23 7-34 0z" fill="#c4443c"/><path d="M38 54l4 9" stroke="#c4443c" stroke-width="5" stroke-linecap="round"/>',
+mon:'<circle cx="38" cy="33" r="6.5" fill="#ffffff22" stroke="#d6a93a" stroke-width="2"/><path d="M43 38q4 8 1 17" fill="none" stroke="#d6a93a" stroke-width="1.3"/>',
+ber:'<ellipse cx="31" cy="20" rx="18" ry="7" fill="#7a2330"/><circle cx="40" cy="12.5" r="2.2" fill="#7a2330"/>'};
+const ACCBASE={hat:1,gls:5,cap:3,scf:0,mon:2,ber:6};
+function avatar(id){if(typeof id=='number'||id==null)return face(id||0);return face(ACCBASE[id]||0).replace('</svg>',ACC[id]+'</svg>')}
+const avatarBox=id=>`<span class="avb ${D.eq.fr?'fr-'+D.eq.fr.slice(3):''}">${avatar(id)}</span>`;
+const ownedAv=()=>D.own.filter(x=>x.startsWith('av:')).map(x=>x.slice(3));
+
+// ----- المتجر -----
+const ST={av:[['hat',150],['gls',150],['cap',150],['scf',150],['mon',200],['ber',150]],
+ti:[['t1',100],['t2',100],['t3',150],['t4',150],['t5',250]],
+fr:[['bronze',150],['silver',200],['gold',300],['ruby',250],['emerald',250]],
+sp:[['classic',0],['round',200],['pointed',200]],em:[['🔍',0],['🗝️',100],['⚖️',100],['🦅',150],['👑',200]],bd:[['plain',0],['double',150],['ornate',250]]};
+const SN_PRICE=100;
+const owns=(k,id,price)=>price===0||D.own.includes(k+':'+id);
+function toast(t){const o=document.createElement('div');o.className='toast';o.textContent=t;document.body.appendChild(o);setTimeout(()=>o.remove(),1700)}
+function buy(k,id,price,again){if(D.c<price){toast(U().nocoin);return}D.c-=price;D.own.push(k+':'+id);save();sfx('coin');again()}
+function store(tab){tab=tab||'av';const P=PU(),again=()=>{const y=scrollY;store(tab);scrollTo(0,y)};
+view(`${head(P.store)}<div class="card rk"><b>${U().balance}</b><span>${D.c} ${U().coins}</span></div><div class="seg" id="sg"></div><div id="si"></div>`,account);
+['av','ti','fr','sh'].forEach(k=>btn('#sg',P.tabs[k],()=>store(k),tab==k?'sel':''));
+const cell=(k,id,price,prev,on,pick)=>{const has=owns(k,id,price);
+btn('#sgrid',`${prev}<small>${on?P.inuse:has?P.use:'🪙 '+price}</small>`,()=>{if(has){pick();save();again()}else buy(k,id,price,again)},'si'+(on?' sel':''))};
+if(tab=='av'){q('#si').innerHTML='<div class="sgrid" id="sgrid"></div>';
+ST.av.forEach(([id,pr])=>cell('av',id,pr,`<span class="avb">${avatar(id)}</span>`,D.av===id,()=>{D.av=id}))}
+if(tab=='ti'){q('#si').innerHTML='<div class="sgrid" id="sgrid"></div>';
+ST.ti.forEach(([id,pr])=>{const on=D.eq.ti=='ti:'+id;cell('ti',id,pr,`<b>🏷️ ${P.ti[id]}</b>`,on,()=>{D.eq.ti=on?null:'ti:'+id})})}
+if(tab=='fr'){q('#si').innerHTML='<div class="sgrid" id="sgrid"></div>';
+ST.fr.forEach(([id,pr])=>{const on=D.eq.fr=='fr:'+id;cell('fr',id,pr,`<span class="avb fr-${id}">${avatar(typeof D.av=='number'?D.av:0)}</span>`,on,()=>{D.eq.fr=on?null:'fr:'+id})})}
+if(tab=='sh'){const t=bestTier()||3;q('#si').innerHTML=`<div class="card shl"><small>${P.preview}</small><br><span id="pv">${shieldSVG(t,110)}</span><div><b>${D.sh.nm||''}</b></div></div><div id="sn"></div><h3>${P.shapes}</h3><div class="sgrid" id="sgrid"></div><h3>${P.emblems}</h3><div class="sgrid" id="sgrid2"></div><h3>${P.borders}</h3><div class="sgrid" id="sgrid3"></div>`;
+if(!D.own.includes('sn:1'))btn('#sn',`${P.snUnlock} · 🪙 ${SN_PRICE}`,()=>buy('sn','1',SN_PRICE,again),'go');
+else{q('#sn').innerHTML=`<input id="shn" maxlength="14" placeholder="${P.snName}" class="shname">`;const i=q('#shn');i.value=D.sh.nm||'';i.oninput=()=>{D.sh.nm=i.value;save();q('#pv').nextElementSibling.innerHTML=`<b>${i.value}</b>`}}
+const grid=(sel,list,k,key,draw)=>{const g=q(sel);list.forEach(([id,pr])=>{const on=D.sh[key]===id,has=owns(k,id,pr),b=document.createElement('button');b.className='si'+(on?' sel':'');
+b.innerHTML=`${draw(id)}<small>${on?P.inuse:has?P.use:'🪙 '+pr}</small>`;b.onclick=()=>{if(has){D.sh[key]=id;save();again()}else buy(k,id,pr,again)};g.appendChild(b)})};
+grid('#sgrid',ST.sp,'sp','sp',id=>shieldSVG(t,56,{...D.sh,sp:id}));
+grid('#sgrid2',ST.em,'em','em',id=>`<span style="font-size:2rem">${id}</span>`);
+grid('#sgrid3',ST.bd,'bd','bd',id=>shieldSVG(t,56,{...D.sh,bd:id}))}}
+
+// ----- إضافات صفحة الحساب -----
+function accountExtras(){const P=PU(),t=bestTier();
+let h=`<button class="go" id="stb">🛒 ${P.store}</button>`;
+if(solved()>=10&&!D.bk)h+=`<div class="card" id="bkn">${P.nudge}<button class="ghost" id="bkg">${P.saveProg}</button></div>`;
+h+=`<h3>${P.shields}</h3><div class="card shl" id="shc">`;
+if(t){h+=`${shieldSVG(t,96)}<div><b>${D.sh.nm||''}</b></div><div class="shrow">${PRO.map(c=>{const r=D.pro.r[c.id];return r?`<span title="${P.rt[r]}">${shieldSVG(r,38)}</span>`:`<span style="opacity:.25">${shieldSVG(1,38,{...D.sh,bd:'plain',em:'？'})}</span>`}).join('')}</div>`}
+else h+=`<p>${P.noShield}</p><button class="ghost" id="gop">${P.goPro}</button>`;
+h+='</div>';$.querySelector('.stats').insertAdjacentHTML('beforebegin',h);
+q('#stb').onclick=()=>store();if(q('#bkg'))q('#bkg').onclick=backup;if(q('#gop'))q('#gop').onclick=proHome}
+
+// ----- النسخة الاحتياطية -----
+const BK=['s','name','av','c','sfx','mus','lang','day','streak','gw','own','eq','sh','pro','bk'];
+const chk=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)};
+function codeOf(){const o={};BK.forEach(k=>{if(D[k]!==undefined)o[k]=D[k]});const b=btoa(unescape(encodeURIComponent(JSON.stringify(o))));return 'RH1-'+b+'-'+chk(b)}
+function parseCode(t){const m=/RH1-([A-Za-z0-9+\/=]+)-([a-z0-9]+)/.exec((t||'').replace(/\s+/g,''));if(!m)return null;let ok=false;
+for(let L=m[2].length;L>0;L--)if(chk(m[1])===m[2].slice(0,L)){ok=true;break}if(!ok)return null;
+try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));return o&&typeof o.s=='object'&&typeof o.c=='number'?o:null}catch(e){return null}}
+function copyTxt(t){try{if(window.KhaytApp&&KhaytApp.copy){KhaytApp.copy(t);return true}}catch(e){}try{const a=q('#cd');a.focus();a.select();return document.execCommand('copy')}catch(e){return false}}
+function backup(){const P=PU(),code=codeOf();
+view(`${head(P.bk)}<div class="card">${P.warn}</div><h3>💾 ${P.saveProg}</h3><textarea class="code" id="cd" rows="5" readonly></textarea><div id="bb"></div><h3>📥 ${P.restoreProg}</h3><textarea class="code" id="rc" rows="4" placeholder="${P.paste}"></textarea><p class="msg" id="rm"></p><div id="rb"></div>`,settings);
+q('#cd').value=code;q('#cd').onclick=()=>q('#cd').select();
+btn('#bb',`📋 ${P.copy}`,()=>{D.bk=Date.now();save();q('#rm').textContent=copyTxt(code)?P.copied:''},'go');
+btn('#bb',`📤 ${P.share}`,()=>{D.bk=Date.now();save();try{if(window.KhaytApp&&KhaytApp.share){KhaytApp.share(U().title+'\n'+code);return}}catch(e){}q('#rm').textContent=copyTxt(code)?P.copied:''},'ghost');
+btn('#rb',`📥 ${P.restoreProg}`,()=>{const o=parseCode(q('#rc').value);if(!o){q('#rm').textContent=P.bad;return}
+view(`${head(P.restoreProg)}<div class="card msg">${P.sure}</div><div class="card rk"><b>${P.now}</b><span>${solved()} ${P.lv} · ${D.c} 🪙</span></div><div class="card rk"><b>${P.inCode}</b><span>${Object.keys(o.s).length} ${P.lv} · ${o.c} 🪙</span></div><div id="m"></div>`,backup);
+btn('#m',P.yes,()=>{BK.forEach(k=>{if(o[k]!==undefined)D[k]=o[k];else delete D[k]});save();toast(P.restored);setTimeout(()=>location.reload(),600)},'go');btn('#m',P.no,backup,'ghost')},'ghost')}
+const _settings=settings;settings=function(){_settings();$.insertAdjacentHTML('beforeend',`<h3>${PU().bkT}</h3><div id="bk"></div>`);btn('#bk',PU().bk,backup,'ghost')};
+
+// ----- قسم المحترف -----
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return (s/60|0)+':'+String(s%60).padStart(2,'0')};
+let PT=null;const stopPT=()=>{if(PT){clearInterval(PT);PT=null}};
+function proHome(){stopPT();const P=PU();
+view(`<h1>${P.title}</h1><p class="sub">${P.intro}</p><div class="card">${P.how}</div><div id="pl"></div><div class="card sub">📅 ${P.weekly}</div>`,()=>home(current()),4);
+PRO.forEach(b=>{const r=D.pro.r[b.id]||0,run=D.pro.run&&D.pro.run.id==b.id,t=caseP(b);
+btn('#pl',`<span class="pshield">${r?shieldSVG(r,52):'<i style="font-size:2rem;font-style:normal">🔒</i>'}</span><span><b>${t.t}</b><br><small>⏱ ${fmt(b.time)} · ${r?P.best+': '+P.rt[r]:P.notSolved}${run?' · '+P.resume:''}</small></span>`,()=>playPro(b.id),'lvl lp')})}
+function playPro(id){stopPT();const P=PU(),b=PRO.find(x=>x.id==id),c=caseP(b),N=c.e.length,need=b.v.length,K=b.k;
+const order=[...Array(N).keys()].sort((a,z)=>(a*7+13)%N-(z*7+13)%N||a-z);
+if(!(D.pro.run&&D.pro.run.id==id))D.pro.run={id,left:b.time,found:[],tries:3,wrong:0,hint:false};
+const run=D.pro.run,found=new Set(run.found);let last=Date.now(),over=false;save();
+const leave=()=>{over=true;stopPT();run.found=[...found];save();proHome()};
+const clue=i=>`<i>${c.e[i][0]}</i><span>${c.e[i][1]}</span>`;
+const bar=()=>`<div class="ptm"><b id="tm">⏱ ${fmt(run.left)}</b><span>${'❤️'.repeat(run.tries)}</span></div>`;
+const tick=()=>{if(over)return;const now=Date.now(),dt=Math.min(now-last,1500);last=now;if(document.hidden)return;run.left-=dt/1000;
+const el=document.getElementById('tm');if(el){el.textContent='⏱ '+fmt(run.left);el.classList.toggle('low',run.left<=Math.max(30,b.time*.25))}
+run.found=[...found];save();if(run.left<=0)lose('time')};
+const startT=()=>{stopPT();last=Date.now();PT=setInterval(tick,1000)};
+function lose(why){over=true;stopPT();D.pro.run=null;save();sfx('fail');
+view(head(c.t)+`<div class="stamp" style="color:var(--acc2)">${P.fail}</div><p class="sub">${why=='time'?P.timeUp:P.noTries}</p><div id="m"></div>`,proHome);
+btn('#m',P.tryAgain,()=>playPro(id),'go');btn('#m',`🛡️ ${P.back}`,proHome,'ghost')}
+function win(){over=true;stopPT();const pts=3-run.wrong-(run.hint?1:0)-(run.left<b.time*.25?1:0),rt=Math.max(1,pts),RW=[0,60,100,150],prev=D.pro.r[id]||0;let gain=0;
+if(rt>prev){gain=RW[rt]-RW[prev];D.c+=gain;D.pro.r[id]=rt}D.pro.run=null;save();sfx('win');
+view(head(c.t)+`<div class="stamp" style="color:#4fc58a">${P.stamp}</div><div class="card shl">${shieldSVG(rt,110)}<div><b>${P.rt[rt]}</b></div><small>${P.time}: ${fmt(b.time-run.left)}</small>${D.sh.nm?`<div><b>${D.sh.nm}</b></div>`:''}</div><div class="card">${c.x}</div>${gain?`<div class="card msg">${P.reward}: +${gain} 🪙</div>`:''}<div id="m"></div>`,proHome);
+if(rt<3)btn('#m',P.improve,()=>playPro(id),'go');btn('#m',`🛡️ ${P.back}`,proHome,rt<3?'ghost':'go')}
+function accuse(){const who=new Set(),ev=new Set();
+view(`${head(U().interro)}${bar()}<div class="card story">${c.s}</div><h3>${K.length>1?U().liars:U().liar}</h3><div id="p"></div><h3>${need==1?U().proof1:need==2?U().proof2:P.pickN}</h3><div id="ev"></div><p class="msg" id="msg"></p><div id="m"></div>`,scene);
+const msg=t=>{q('#msg').innerHTML=`${t?t+'<br>':''}${U().tries}: ${'❤️'.repeat(run.tries)}${run.hint?'<br>💡 '+c.h:''}`};msg();
+c.p.forEach((p,i)=>btn('#p',`${face(i+7)}<span><b>${p[0]}</b><br>«${p[1]}»</span>`,bt=>{if(who.has(i))who.delete(i);else if(who.size<K.length)who.add(i);bt.classList.toggle('sel',who.has(i))},'sus'));
+order.forEach(i=>btn('#ev',clue(i),bt=>{if(ev.has(i))ev.delete(i);else if(ev.size<need)ev.add(i);bt.classList.toggle('sel',ev.has(i))},'clue'));
+btn('#m',U().accuse,()=>{if(who.size<K.length||ev.size<need){msg(U().fill);return}
+const right=K.every(k=>who.has(k)),ok=b.v.every(v=>ev.has(v));if(right&&ok)return win();
+run.wrong++;run.tries--;save();if(run.tries<=0)return lose('tries');sfx('fail');msg(right?U().partial:U().wrong);const h=q('.ptm span');if(h)h.textContent='❤️'.repeat(run.tries)},'go');
+btn('#m',U().hint,bt=>{if(run.hint)return;if(D.c<20){msg(U().nocoin);return}D.c-=20;run.hint=true;save();bt.disabled=true;sfx('coin');msg()},'ghost')}
+function scene(){view(`${head(c.t)}${bar()}<div class="card story">${c.s}</div><h3>${U().search} ${found.size}/${N}</h3><div class="board" id="g"></div><div id="list"></div><div id="m"></div>`,leave);
+order.forEach(i=>btn('#g',c.e[i][0],()=>{const y=scrollY;if(!found.has(i)){sfx('clue');found.add(i);run.found=[...found];save()}scene();scrollTo(0,y)},found.has(i)?'sel':''));
+[...found].reverse().forEach(i=>q('#list').insertAdjacentHTML('beforeend',`<div class="card clue">${clue(i)}</div>`));
+if(found.size==N)btn('#m',`${U().interro} ${arrow()}`,accuse,'go')}
+scene();startT()}
+const _al=applyLang;applyLang=function(){_al();if(nav.children[3])nav.children[3].lastChild.textContent=PU().tab};
+
 nav.insertAdjacentHTML('beforeend','<button><i>☕</i><span></span></button>');
-btnNav(0,home);btnNav(1,account);btnNav(2,games);applyLang();document.getElementById('sptitle').textContent=U().title;document.getElementById('sptag').textContent=U().tag;
+nav.insertAdjacentHTML('beforeend','<button><i>🛡️</i><span></span></button>');btnNav(0,home);btnNav(1,account);btnNav(2,games);btnNav(3,proHome);applyLang();document.getElementById('sptitle').textContent=U().title;document.getElementById('sptag').textContent=U().tag;
 function btnNav(i,f){nav.children[i].onclick=()=>f()}
 save();
 const sp=document.getElementById('splash'),go=()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),500);home(current())};nav.hidden=true;let gone=false;const once=()=>{if(!gone){gone=true;go()}};sp.onclick=once;setTimeout(once,3000);

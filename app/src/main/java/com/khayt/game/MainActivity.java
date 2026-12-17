@@ -35,6 +35,7 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);
 
         webView.setWebViewClient(new WebViewClient());
+        webView.addJavascriptInterface(new Bridge(), "KhaytApp");
         setContentView(webView);
 
         webView.loadUrl("file:///android_asset/index.html");
@@ -47,6 +48,28 @@ public class MainActivity extends Activity {
             checkUpdate();
         }
         UpdateJob.schedule(this);
+    }
+
+    // جسر بسيط للنسخ والمشاركة (رمز النسخة الاحتياطية)
+    public class Bridge {
+        @android.webkit.JavascriptInterface
+        public void share(String text) {
+            android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_SEND);
+            i.setType("text/plain");
+            i.putExtra(android.content.Intent.EXTRA_TEXT, text);
+            android.content.Intent c = android.content.Intent.createChooser(i, null);
+            c.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(c);
+        }
+
+        @android.webkit.JavascriptInterface
+        public void copy(final String text) {
+            runOnUiThread(() -> {
+                android.content.ClipboardManager m = (android.content.ClipboardManager)
+                        getSystemService(android.content.Context.CLIPBOARD_SERVICE);
+                m.setPrimaryClip(android.content.ClipData.newPlainText("code", text));
+            });
+        }
     }
 
     private void checkUpdate() {
