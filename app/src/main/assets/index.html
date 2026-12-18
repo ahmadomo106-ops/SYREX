@@ -718,10 +718,10 @@ order.forEach(i=>btn('#g',c.e[i][0],()=>{const y=scrollY;if(!found.has(i)){sfx('
 if(found.size==N)btn('#m',`${U().interro} ${arrow()}`,accuse,'go')}
 scene();startT()}
 // ----- هوكي هوائي -----
-Object.assign(GT.ar,{hockey:'هوكي هوائي',hkRules:'حرّك المضرب بإصبعك وسجّل بمرمى الخصم. أول واحد يوصل لـ 7 بيفوز.'});
-Object.assign(GT.en,{hockey:'Air Hockey',hkRules:"Slide the mallet with your finger and score in your opponent's goal. First to 7 wins."});
-Object.assign(GT.ku,{hockey:'Air Hockey',hkRules:'Bi tiliya xwe bilivîne û li golê dijber gol bike. Yê ku pêşî bigihîje 7 dibe serkeftî.'});
-function hockey(level){const id=++gameId,duo=level<0,W=360,H=600,R=15,MR=30,GW=128,WIN=7,H0=1/240;
+Object.assign(GT.ar,{hockey:'هوكي هوائي',hkRules:'حرّك المضرب بإصبعك وسجّل بمرمى الخصم. أول واحد يوصل لـ 3 أهداف بيفوز.'});
+Object.assign(GT.en,{hockey:'Air Hockey',hkRules:"Slide the mallet with your finger and score in your opponent's goal. First to 3 goals wins."});
+Object.assign(GT.ku,{hockey:'Air Hockey',hkRules:'Bi tiliya xwe bilivîne û li golê dijber gol bike. Yê ku pêşî bigihîje 3 golan dibe serkeftî.'});
+function hockey(level){const id=++gameId,duo=level<0,W=360,H=600,R=15,MR=30,GW=128,WIN=3,H0=1/240;
 view(`${head(G().hockey+' · '+lvName(level))}<p class="msg" id="gs"></p><canvas class="gboard hk" id="hk" width="720" height="1200"></canvas><div id="m"></div>`,()=>levels('hockey'));
 const cv=q('#hk'),x=cv.getContext('2d');x.scale(2,2);
 const pk={x:W/2,y:H/2,vx:0,vy:0},M=[{x:W/2,y:H-90,vx:0,vy:0,tx:W/2,ty:H-90,vm:2000},{x:W/2,y:90,vx:0,vy:0,tx:W/2,ty:90,vm:[210,360,560][Math.max(level,0)]}];
@@ -746,7 +746,7 @@ if(level>=1&&p.vy<-20){const t=Math.max(0,(p.y-dy0)/-p.vy);let px=p.x+p.vx*Math.
 else if(level>=1)tx=W/2+(p.x-W/2)*.55}
 const e=AIE[level];clampT(m,1,tx+(Math.random()-.5)*2*e,ty+(Math.random()-.5)*e)};
 const goal=who=>{sc[who]++;sfx('clue');pause=.9;pk.vx=pk.vy=0;pk.x=-999;show();
-if(sc[who]>=WIN){over=true;if(duo){sfx('win');q('#gs').innerHTML=`<b>${score()}</b><br><b>${who?'🔵':'🔴'} 🎉</b>`}else{const res=who==0?'win':'lose';finish(res,res=='win'?[4,10,25][level]:0);q('#gs').insertAdjacentHTML('afterbegin',`<b>${score()}</b><br>`)}}};
+if(sc[who]>=WIN){over=true;if(duo){sfx('win');q('#gs').innerHTML=`<b>${score()}</b><br><b>${who?'🔵':'🔴'} 🎉</b>`}else{const res=who==0?'win':'lose';finish(res,res=='win'?[5,12,30][level]:0);q('#gs').insertAdjacentHTML('afterbegin',`<b>${score()}</b><br>`)}}};
 const step=dt=>{
 M.forEach((m,i)=>{if(!duo&&i==1&&!over&&pause<=0){thk-=dt;if(thk<=0){thk=AIT[level];decide()}}
 const dx=m.tx-m.x,dy=m.ty-m.y,d=Math.hypot(dx,dy),mv=Math.min(d,m.vm*dt);const ox=m.x,oy=m.y;if(d>1e-6){m.x+=dx/d*mv;m.y+=dy/d*mv}m.vx=(m.x-ox)/dt;m.vy=(m.y-oy)/dt});
