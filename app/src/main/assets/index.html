@@ -60,7 +60,7 @@ button,input{text-align:start}.go,.ghost,.top button,.avs button,.node,nav butto
 #splash img{position:absolute;left:0;top:10vh;width:100%;-webkit-mask-image:linear-gradient(#0000,#000 10%,#000 85%,#0000);animation:zoom 4s ease-out both}@keyframes zoom{from{transform:scale(1.12);opacity:0}}
 #splash .shade{position:absolute;inset:0;background:linear-gradient(#0000 60%,#05070d99 80%,#05070d)}
 #splash h1,#splash p,#splash .load{position:relative}#splash h1{margin:0;text-shadow:0 3px 14px #000}#splash p{color:#d6dbea;margin:4px 0 22px}
-nav button:nth-child(2){order:3}
+nav button:nth-child(2){order:4}nav button:nth-child(5){order:3}
 .gboard{display:grid;direction:ltr;margin:8px 0}
 .xo{grid-template-columns:repeat(3,1fr);gap:8px}.xo button{aspect-ratio:1;margin:0;padding:0;font-size:3.6rem;font-weight:900;text-align:center;line-height:1}.xo .cX{color:#f2b544}.xo .cO{color:#6fc3ff}
 .dama{grid-template-columns:repeat(8,1fr);border:6px solid #5a371c;border-radius:10px;overflow:hidden}
@@ -106,6 +106,16 @@ nav button:nth-child(3){order:2}nav button:nth-child(4){order:1}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000d;color:#fff;padding:10px 18px;border-radius:20px;z-index:9;font-size:.95rem;max-width:90%;text-align:center}
 textarea.code{width:100%;font:.78rem/1.4 monospace;direction:ltr;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:10px;resize:none}
 .shl{text-align:center}.shrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}.shname{width:100%;font:inherit;font-weight:800;text-align:center;background:var(--card);color:var(--ink);border:2px dashed var(--line);border-radius:14px;padding:10px}
+nav button{font-size:.74rem;padding:4px 2px}nav button i{font-size:1.4rem}
+.fr-sapphire{box-shadow:0 0 0 4px #1f4fd1,0 0 14px #6ea0ffaa}.fr-amethyst{box-shadow:0 0 0 4px #8e3fd1,0 0 14px #cf8cffaa}.fr-rosegold{box-shadow:0 0 0 4px #d98f86,0 0 14px #f7c5bdaa}
+.fr-ice{box-shadow:0 0 0 3px #e3f8ff,0 0 0 6px #4aa8d8,0 0 18px #9fe3ffcc}.fr-royal{box-shadow:0 0 0 3px #ffd34d,0 0 0 6px #6a1fa8,0 0 0 8px #ffd34d,0 0 18px #ffd34daa}
+.fr-flame{box-shadow:0 0 0 4px #ff7a1a,0 0 16px #ffb02ecc,0 -4px 18px #ff3d00;animation:flm 1.1s ease-in-out infinite alternate}@keyframes flm{to{box-shadow:0 0 0 4px #ffb02e,0 0 24px #ff6a00,0 -9px 24px #ffd34d}}
+.fr-neon{box-shadow:0 0 0 3px #2cffd8,0 0 12px #2cffd8,0 0 26px #1ad1ff;animation:nn 1.6s ease-in-out infinite alternate}@keyframes nn{to{box-shadow:0 0 0 3px #ff4df0,0 0 12px #ff4df0,0 0 26px #b84dff}}
+.fr-aurora{padding:4px;background:conic-gradient(#38f9d7,#43e97b,#7f5af0,#ff5ecb,#38f9d7);box-shadow:0 0 14px #7f5af0aa}.fr-diamond{padding:4px;background:conic-gradient(#fff,#9fe3ff,#fff,#d9c8ff,#fff,#9fe3ff,#fff);box-shadow:0 0 16px #cfeeffcc}
+.lux{background:linear-gradient(90deg,#ffd34d,#fff4b8,#e0a21b,#ffd34d);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 3s linear infinite}@keyframes shine{to{background-position:-200% 0}}
+.sgrid.c3{grid-template-columns:repeat(3,1fr);gap:8px}.sgrid.c4{grid-template-columns:repeat(4,1fr);gap:6px}.sgrid.c3 .si,.sgrid.c4 .si{padding:10px 2px;min-height:92px;font-size:.8rem}.sgrid.c4 .si{min-height:70px}.sgrid .si.sel{outline:2px solid var(--acc)}
+.l3{background:linear-gradient(135deg,#0e7490,#0b2a4a)}
+.hk{display:block;width:100%;max-width:360px;margin:8px auto;border-radius:18px;touch-action:none;aspect-ratio:360/600;box-shadow:0 8px 24px #0008;background:#0c2a4a}
 </style></head><body><div id="splash"><img src="cover.jpg" alt=""><div class="shade"></div><h1 id="sptitle"></h1><p id="sptag"></p><div class="load"><div></div></div></div>
 <main id="app"></main><nav id="nav"><button><i>🏠</i>الرئيسية</button><button><i>🕵️</i>حسابي</button></nav><script>
 // كل قضية: t العنوان، s القصة، p المشتبهين [الاسم، الإفادة]، e الأدلة [رمز، نص]، k رقم المجرم، v رقم الدليل الفاضح، h تلميح، x الحل
@@ -270,7 +280,7 @@ const y=new Date(d);y.setDate(y.getDate()-1);const streak=D.day==day(y)?(D.strea
 const o=document.createElement('div');o.id='gift';o.innerHTML=`<div class="card"><div style="font-size:3.5rem">🎁</div><h2>${U().gift}</h2><p>${streak} ${U().streak}<br><b style="font-size:1.6rem;color:var(--acc)">+${prize} 🪙</b></p><button class="go">${U().claim}</button></div>`;
 o.querySelector('button').onclick=()=>{D.day=day(d);D.streak=streak;D.c+=prize;save();o.remove();sfx('coin');home(current())};document.body.appendChild(o)}
 function account(){const xp=stars()*10+solved()*20,lv=Math.floor(xp/200)+1,n=solved();const next=RANKS.find(r=>r[0]>n);
-view(`<div class="gear"><button id="gear" aria-label="${U().settings}">⚙️</button></div><div class="card me">${avatarBox(D.av)}<br><input id="nm" maxlength="18" aria-label="اسم المحقق"><div class="ttl">${D.eq.ti?PU().ti[D.eq.ti.slice(3)]:''}</div><div class="avs" id="av"></div><b style="color:var(--acc)">🎖️ ${rank()}</b><br>${U().level} ${lv} · ${xp%200}/200 ${U().pts}<div class="bar"><div style="width:${xp%200/2}%"></div></div>${next?`<small>${U().left} ${next[0]-n} ${U().toRank} «${U().rk[RANKS.indexOf(next)]}»</small>`:'<small>${U().top}</small>'}</div>
+view(`<div class="gear"><button id="gear" aria-label="${U().settings}">⚙️</button></div><div class="card me">${avatarBox(D.av)}<br><input id="nm" maxlength="18" aria-label="اسم المحقق"><div class="ttl">${ttlHTML()}</div><div class="avs" id="av"></div><b style="color:var(--acc)">🎖️ ${rank()}</b><br>${U().level} ${lv} · ${xp%200}/200 ${U().pts}<div class="bar"><div style="width:${xp%200/2}%"></div></div>${next?`<small>${U().left} ${next[0]-n} ${U().toRank} «${U().rk[RANKS.indexOf(next)]}»</small>`:'<small>${U().top}</small>'}</div>
 <div class="stats"><div class="card"><b>${n}</b>${U().solved}</div><div class="card"><b>${stars()}</b>${U().stars}</div><div class="card"><b>${Object.values(D.s).filter(x=>x==3).length}</b>${U().perfect}</div><div class="card"><b>${xp}</b>${U().points}</div></div>
 <h3>${U().medals}</h3><div class="card medals">${BOSS.map((c,i)=>`<span class="${D.s[i*10+10]?'':'off'}">🏅<small>${i*10+10}</small></span>`).join('')}</div><div class="card rk"><b>${U().balance}</b><span>${D.c} ${U().coins}</span></div><h3>${U().ranks}</h3>${RANKS.map(r=>`<div class="card rk ${n>=r[0]?'':'off'}"><b>${n>=r[0]?'🏅':'🔒'} ${U().rk[RANKS.indexOf(r)]}</b><span>${r[0]} ${U().levels}</span></div>`).join('')}`,()=>home(current()),2);
 const inp=q('#nm');q('#gear').onclick=settings;accountExtras();inp.value=D.name=='المحقق'?U().detective:D.name;inp.oninput=()=>{D.name=inp.value;save()};
@@ -323,10 +333,11 @@ q('#gs').innerHTML=`<b>${G()[res]}</b>${gain?` · +${gain} 🪙`:coins?`<br><sma
 function games(){gameId++;view(`<h1>${G().title}</h1><div id="gl"></div>`,()=>home(current()),3);
 btn('#gl',`<i>❌⭕</i><span><b>${G().xo}</b></span>`,()=>levels('xo'),'lvl l0');
 btn('#gl',`<i>⚫⚪</i><span><b>${G().dama}</b></span>`,()=>levels('dama'),'lvl l1');
-btn('#gl',`<i>♞</i><span><b>${CT[D.lang].name}</b></span>`,()=>levels('chess'),'lvl l2')}
-function levels(game){gameId++;view(`${head(game==='chess'?CT[D.lang].name:G()[game])}<div id="fr"></div><h3>${FR().vs}</h3><div id="gl"></div>${game==='dama'?`<div class="card">${G().rules}</div>`:''}`,games);
-btn('#fr',FR().friend,()=>({xo,dama,chess})[game](-1),'lvl l2');
-G().lv.forEach((t,i)=>btn('#gl',t,()=>({xo,dama,chess})[game](i),'go'))}
+btn('#gl',`<i>♞</i><span><b>${CT[D.lang].name}</b></span>`,()=>levels('chess'),'lvl l2');
+btn('#gl',`<i>🏒</i><span><b>${G().hockey}</b></span>`,()=>levels('hockey'),'lvl l3')}
+function levels(game){gameId++;view(`${head(game==='chess'?CT[D.lang].name:G()[game])}<div id="fr"></div><h3>${FR().vs}</h3><div id="gl"></div>${game==='dama'?`<div class="card">${G().rules}</div>`:game==='hockey'?`<div class="card">${G().hkRules}</div>`:''}`,games);
+btn('#fr',FR().friend,()=>({xo,dama,chess,hockey})[game](-1),'lvl l2');
+G().lv.forEach((t,i)=>btn('#gl',t,()=>({xo,dama,chess,hockey})[game](i),'go'))}
 
 // ----- XO -----
 const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
@@ -563,12 +574,21 @@ const caseP=b=>{const t=b[D.lang]||b.ar;return {t:t.t,s:t.s,p:t.p,e:b.em.map((m,
 
 // ----- الدرع -----
 const TIER=[null,{a:'#b9773b',b:'#eebb86',c:'#6b3f17'},{a:'#9aa6b8',b:'#eef2fa',c:'#4f5a6b'},{a:'#d9a21b',b:'#ffe58f',c:'#7a5200'}];
-const SHP={classic:'M50 6L90 18V58C90 86 66 106 50 114C34 106 10 86 10 58V18Z',round:'M50 6C78 6 94 26 94 56C94 88 72 106 50 114C28 106 6 88 6 56C6 26 22 6 50 6Z',pointed:'M50 4L92 24L84 70L50 116L16 70L8 24Z'};
+const starPath=(()=>{const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?27:58;p.push((50+r*Math.cos(a)).toFixed(1)+' '+(62+r*Math.sin(a)).toFixed(1))}return 'M'+p.join('L')+'Z'})();
+const SHP={classic:'M50 6L90 18V58C90 86 66 106 50 114C34 106 10 86 10 58V18Z',round:'M50 6C78 6 94 26 94 56C94 88 72 106 50 114C28 106 6 88 6 56C6 26 22 6 50 6Z',pointed:'M50 4L92 24L84 70L50 116L16 70L8 24Z',
+crest:'M50 6C62 14 78 16 92 14V58C92 86 68 106 50 116C32 106 8 86 8 58V14C22 16 38 14 50 6Z',kite:'M50 4L90 46L50 116L10 46Z',hex:'M50 4L90 28V84L50 116L10 84V28Z',
+oct:'M34 6H66L94 34V84L66 114H34L6 84V34Z',oval:'M50 4C80 4 94 30 94 60C94 90 80 116 50 116C20 116 6 90 6 60C6 30 20 4 50 4Z',
+scal:'M10 14Q30 4 50 14Q70 4 90 14V58C90 86 66 106 50 116C34 106 10 86 10 58Z',tower:'M14 6H28V16H40V6H60V16H72V6H86V60C86 88 66 106 50 116C34 106 14 88 14 60Z',
+wing:'M6 20C26 24 40 18 50 6C60 18 74 24 94 20C92 70 76 100 50 116C24 100 8 70 6 20Z',star:starPath};
 function shieldSVG(tier,size,o){o=o||D.sh;const T=TIER[tier]||TIER[1],d=SHP[o.sp]||SHP.classic,id='g'+Math.random().toString(36).slice(2,8);
-const sc=k=>`transform="translate(50 60) scale(${k}) translate(-50 -60)"`;
-return `<svg viewBox="0 0 100 120" width="${size}" height="${Math.round(size*1.2)}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${T.b}"/><stop offset="1" stop-color="${T.a}"/></linearGradient></defs><path d="${d}" fill="url(#${id})" stroke="${T.c}" stroke-width="4" stroke-linejoin="round"/>`
-+(o.bd=='double'?`<path d="${d}" ${sc(.82)} fill="none" stroke="${T.c}" stroke-width="2.5"/>`:o.bd=='ornate'?`<path d="${d}" ${sc(.86)} fill="none" stroke="${T.c}" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/><path d="${d}" ${sc(.74)} fill="none" stroke="${T.c}" stroke-width="1.5"/>`:'')
-+`<text x="50" y="66" font-size="34" text-anchor="middle" dominant-baseline="middle">${o.em}</text></svg>`}
+const sc=k=>`transform="translate(50 60) scale(${k}) translate(-50 -60)"`,ln=(k,w,col,ex)=>`<path d="${d}" ${sc(k)} fill="none" stroke="${col||T.c}" stroke-width="${w}" ${ex||''}/>`;
+const B={double:ln(.82,2.5),ornate:ln(.86,3,0,'stroke-dasharray="2 5" stroke-linecap="round"')+ln(.74,1.5),triple:ln(.9,1.6)+ln(.8,1.6)+ln(.7,1.6),
+studs:ln(.86,4.5,'#fff1b8','stroke-dasharray="0.1 9" stroke-linecap="round"'),glow:ln(.9,1.8,'#fff'),gline:ln(.86,2.6,'#fff1b8')+ln(.74,1.2,'#fff1b8'),
+wave:ln(.86,2.6,0,'stroke-dasharray="7 3" stroke-linecap="round"')+ln(.76,2,'#ffffffaa','stroke-dasharray="2 6" stroke-linecap="round"'),
+royal:ln(.9,3,'#fff1b8')+ln(.8,3,'#fff1b8','stroke-dasharray="0.1 5" stroke-linecap="round"')+ln(.7,1.4,'#fff1b8')};
+const glow=o.bd=='glow'?`<path d="${d}" fill="none" stroke="${T.b}" stroke-width="10" opacity=".8" filter="url(#${id}f)"/>`:'';
+return `<svg viewBox="0 0 100 120" width="${size}" height="${Math.round(size*1.2)}" overflow="visible" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${T.b}"/><stop offset="1" stop-color="${T.a}"/></linearGradient><filter id="${id}f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter></defs>${glow}<path d="${d}" fill="url(#${id})" stroke="${T.c}" stroke-width="4" stroke-linejoin="round"/>`
++(B[o.bd]||'')+`<text x="50" y="66" font-size="34" text-anchor="middle" dominant-baseline="middle">${o.em}</text></svg>`}
 const bestTier=()=>Math.max(0,...Object.values(D.pro.r));
 
 // ----- الأفاتارات بالإكسسوارات -----
@@ -577,50 +597,68 @@ gls:'<g fill="#9fd0ff44" stroke="#111" stroke-width="1.8"><circle cx="26" cy="33
 cap:'<path d="M15 25c2-12 32-12 34 0z" fill="#51606e"/><path d="M13 25h24c7 0 7 3.5 0 3.5H13z" fill="#38434d"/>',
 scf:'<path d="M17 49c9 7 21 7 30 0l2 6c-11 7-23 7-34 0z" fill="#c4443c"/><path d="M38 54l4 9" stroke="#c4443c" stroke-width="5" stroke-linecap="round"/>',
 mon:'<circle cx="38" cy="33" r="6.5" fill="#ffffff22" stroke="#d6a93a" stroke-width="2"/><path d="M43 38q4 8 1 17" fill="none" stroke="#d6a93a" stroke-width="1.3"/>',
-ber:'<ellipse cx="31" cy="20" rx="18" ry="7" fill="#7a2330"/><circle cx="40" cy="12.5" r="2.2" fill="#7a2330"/>'};
-const ACCBASE={hat:1,gls:5,cap:3,scf:0,mon:2,ber:6};
-function avatar(id){if(typeof id=='number'||id==null)return face(id||0);return face(ACCBASE[id]||0).replace('</svg>',ACC[id]+'</svg>')}
+ber:'<ellipse cx="31" cy="20" rx="18" ry="7" fill="#7a2330"/><circle cx="40" cy="12.5" r="2.2" fill="#7a2330"/>',
+dst:'<path d="M17 24c2-13 28-13 30 0z" fill="#8a7650"/><path d="M17 24c-5 1-6 7-3 9l5-4zM47 24c5 1 6 7 3 9l-5-4z" fill="#6f5d3e"/><path d="M26 14c3-3 9-3 12 0" stroke="#5a4a30" stroke-width="2" fill="none"/>',
+cop:'<path d="M16 24c1-12 31-12 32 0z" fill="#1d2d57"/><rect x="14" y="23" width="36" height="3.5" rx="1.5" fill="#101a38"/><path d="M28 15h8l-1 7h-6z" fill="#d6a93a"/>',
+shd:'<g fill="#222" stroke="#d6a93a" stroke-width="1.4"><path d="M20 30h11v6c0 3-3 5-6 5s-5-2-5-5z"/><path d="M33 30h11v6c0 3-2 5-5 5s-6-2-6-5z"/></g><path d="M31 31h2" stroke="#d6a93a" stroke-width="1.6"/>',
+crw:'<path d="M18 22l3-12 7 7 4-9 4 9 7-7 3 12z" fill="#f0b81f" stroke="#a87300" stroke-width="1.2"/><circle cx="32" cy="14" r="1.6" fill="#e0243c"/>',
+hdp:'<path d="M16 34c-2-20 30-20 32 0" fill="none" stroke="#2a2f3a" stroke-width="3.5"/><rect x="12.5" y="31" width="6" height="10" rx="3" fill="#e0524d"/><rect x="45.5" y="31" width="6" height="10" rx="3" fill="#e0524d"/>',
+tph:'<ellipse cx="32" cy="22" rx="17" ry="3.5" fill="#15151b"/><rect x="22" y="6" width="20" height="16" rx="2" fill="#1c1c24"/><rect x="22" y="16" width="20" height="3.5" fill="#b3202f"/>',
+hoo:'<path fill-rule="evenodd" d="M8 62C6 28 16 8 32 8s26 20 24 54zM15 33a17 19 0 1 0 34 0a17 19 0 1 0-34 0z" fill="#3a3f52"/>',
+eyp:'<path d="M20 22l26 12" stroke="#111" stroke-width="1.5"/><ellipse cx="38" cy="33" rx="5" ry="4.5" fill="#111"/>',
+bow:'<path d="M32 52l-9-5v10zM32 52l9-5v10z" fill="#c4182f"/><circle cx="32" cy="52" r="2.4" fill="#8e0f20"/>',
+cpt:'<path d="M16 24c1-11 31-11 32 0z" fill="#f2f2f2"/><rect x="15" y="22" width="34" height="4.5" rx="2" fill="#15204a"/><circle cx="32" cy="17" r="2.6" fill="#e3b341"/>',
+msk:'<path d="M18 31c4-4 9-3 14 0 5-3 10-4 14 0-1 6-5 8-9 6l-5-2-5 2c-4 2-8 0-9-6z" fill="#7a2cc0" stroke="#d6a93a" stroke-width="1"/><circle cx="26" cy="33" r="2" fill="#fff"/><circle cx="38" cy="33" r="2" fill="#fff"/>',
+pip:'<ellipse cx="32" cy="20" rx="20" ry="4" fill="#5b3b22"/><path d="M21 20c0-11 22-11 22 0z" fill="#6c4627"/><path d="M36 44h8c4 0 5 5 1 6" stroke="#6b3d1b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M45 47q2-6 0-8" stroke="#ddd" stroke-width="1.2" fill="none" opacity=".7"/>',
+roy:'<path d="M10 62c-1-8 2-14 8-17l6 8-4 9zM54 62c1-8-2-14-8-17l-6 8 4 9z" fill="#7b1fa2"/><path d="M19 22l2.5-11 6.5 6 4-8 4 8 6.5-6L45 22z" fill="#ffd34d" stroke="#a87300" stroke-width="1.2"/><circle cx="32" cy="15" r="1.5" fill="#5be3aa"/>',
+spy:'<path d="M14 62c0-8 4-14 10-16l8 8-3 8zM50 62c0-8-4-14-10-16l-8 8 3 8z" fill="#8a7a5c"/><g fill="#0a0a0a"><rect x="19" y="29" width="12" height="7" rx="3"/><rect x="33" y="29" width="12" height="7" rx="3"/></g><path d="M31 31h2" stroke="#000" stroke-width="1.6"/>'};
+const ACCBASE={hat:1,gls:5,cap:3,scf:0,mon:2,ber:6,dst:1,cop:0,shd:4,crw:2,hdp:5,tph:3,hoo:7,eyp:2,bow:6,cpt:1,msk:4,pip:3,roy:0,spy:5};
+const ACCBG={crw:'#5a2a8a',roy:'#4b2a78',spy:'#1a1d2b',hoo:'#2a2f44',tph:'#2b2b3a'};
+function avatar(id){if(typeof id=='number'||id==null)return face(id||0);let s=face(ACCBASE[id]||0);if(ACCBG[id])s=s.replace(/(<circle cx="32" cy="32" r="32" fill=")[^"]+/,'$1'+ACCBG[id]);return s.replace('</svg>',(ACC[id]||'')+'</svg>')}
 const avatarBox=id=>`<span class="avb ${D.eq.fr?'fr-'+D.eq.fr.slice(3):''}">${avatar(id)}</span>`;
 const ownedAv=()=>D.own.filter(x=>x.startsWith('av:')).map(x=>x.slice(3));
 
 // ----- المتجر -----
-const ST={av:[['hat',150],['gls',150],['cap',150],['scf',150],['mon',200],['ber',150]],
-ti:[['t1',100],['t2',100],['t3',150],['t4',150],['t5',250]],
-fr:[['bronze',150],['silver',200],['gold',300],['ruby',250],['emerald',250]],
-sp:[['classic',0],['round',200],['pointed',200]],em:[['🔍',0],['🗝️',100],['⚖️',100],['🦅',150],['👑',200]],bd:[['plain',0],['double',150],['ornate',250]]};
+Object.assign(P18N.ar.ti,{t6:'المحقق الأسطوري',t7:'سيّد الغموض',t8:'الذهبي',t9:'العبقري',t10:'الصامت',t11:'ملك التحقيق',t12:'فارس العدالة',t13:'ظل الليل',t14:'رأس المحققين'});
+Object.assign(P18N.en.ti,{t6:'Legendary Detective',t7:'Master of Mystery',t8:'The Golden One',t9:'The Genius',t10:'The Silent One',t11:'King of Investigation',t12:'Knight of Justice',t13:'Shadow of the Night',t14:'Head of Detectives'});
+Object.assign(P18N.ku.ti,{t6:'Dedektîfê Efsanewî',t7:'Mîrê Nepenîyê',t8:'Zêrîn',t9:'Jîr',t10:'Bêdeng',t11:'Padîşahê Lêkolînê',t12:'Siwarê Edaletê',t13:'Sîbera Şevê',t14:'Serokê Dedektîfan'});
+const ST={av:[['hat',150],['gls',150],['cap',150],['scf',150],['ber',150],['mon',200],['dst',200],['cop',200],['bow',200],['shd',250],['hdp',250],['eyp',250],['cpt',300],['pip',300],['tph',350],['hoo',350],['msk',400],['spy',500],['crw',600],['roy',800]],
+ti:[['t1',100],['t2',100],['t3',150],['t4',150],['t9',200],['t10',200],['t5',250],['t6',300],['t7',300],['t8',350],['t13',350],['t11',400],['t12',400],['t14',500]],
+fr:[['bronze',150],['silver',200],['gold',300],['ruby',250],['emerald',250],['sapphire',250],['amethyst',250],['rosegold',300],['ice',350],['royal',450],['flame',500],['neon',500],['aurora',600],['diamond',700]],
+sp:[['classic',0],['round',200],['pointed',200],['crest',250],['kite',250],['oval',250],['hex',300],['oct',300],['scal',350],['tower',400],['wing',450],['star',500]],
+em:[['🔍',0],['🗝️',100],['⚖️',100],['🕯️',100],['🧩',100],['🔦',100],['🦅',150],['🦉',150],['⭐',150],['🌙',150],['⚡',150],['🎭',150],['🕵️',200],['🧠',200],['🛡️',200],['🗡️',200],['🏰',200],['👑',300],['💎',300],['🐺',300],['🦁',300],['🔥',400],['🐉',400],['🏆',400],['⚔️',400]],
+bd:[['plain',0],['double',150],['ornate',250],['triple',250],['studs',300],['glow',350],['gline',350],['wave',400],['royal',450]]};
 const SN_PRICE=100;
 const owns=(k,id,price)=>price===0||D.own.includes(k+':'+id);
+const luxP=id=>((ST.ti.find(a=>a[0]==id)||[0,0])[1])>=300;
+const ttlHTML=()=>{const t=D.eq.ti;if(!t)return '';const id=t.slice(3);return `<span class="${luxP(id)?'lux':''}">${PU().ti[id]||''}</span>`};
 function toast(t){const o=document.createElement('div');o.className='toast';o.textContent=t;document.body.appendChild(o);setTimeout(()=>o.remove(),1700)}
 function buy(k,id,price,again){if(D.c<price){toast(U().nocoin);return}D.c-=price;D.own.push(k+':'+id);save();sfx('coin');again()}
 function store(tab){tab=tab||'av';const P=PU(),again=()=>{const y=scrollY;store(tab);scrollTo(0,y)};
-view(`${head(P.store)}<div class="card rk"><b>${U().balance}</b><span>${D.c} ${U().coins}</span></div><div class="seg" id="sg"></div><div id="si"></div>`,account);
+view(`<h1>${P.store}</h1><div class="card rk"><b>${U().balance}</b><span>${D.c} ${U().coins}</span></div><div class="seg" id="sg"></div><div id="si"></div>`,()=>home(current()),5);
 ['av','ti','fr','sh'].forEach(k=>btn('#sg',P.tabs[k],()=>store(k),tab==k?'sel':''));
-const cell=(k,id,price,prev,on,pick)=>{const has=owns(k,id,price);
-btn('#sgrid',`${prev}<small>${on?P.inuse:has?P.use:'🪙 '+price}</small>`,()=>{if(has){pick();save();again()}else buy(k,id,price,again)},'si'+(on?' sel':''))};
-if(tab=='av'){q('#si').innerHTML='<div class="sgrid" id="sgrid"></div>';
-ST.av.forEach(([id,pr])=>cell('av',id,pr,`<span class="avb">${avatar(id)}</span>`,D.av===id,()=>{D.av=id}))}
-if(tab=='ti'){q('#si').innerHTML='<div class="sgrid" id="sgrid"></div>';
-ST.ti.forEach(([id,pr])=>{const on=D.eq.ti=='ti:'+id;cell('ti',id,pr,`<b>🏷️ ${P.ti[id]}</b>`,on,()=>{D.eq.ti=on?null:'ti:'+id})})}
-if(tab=='fr'){q('#si').innerHTML='<div class="sgrid" id="sgrid"></div>';
-ST.fr.forEach(([id,pr])=>{const on=D.eq.fr=='fr:'+id;cell('fr',id,pr,`<span class="avb fr-${id}">${avatar(typeof D.av=='number'?D.av:0)}</span>`,on,()=>{D.eq.fr=on?null:'fr:'+id})})}
-if(tab=='sh'){const t=bestTier()||3;q('#si').innerHTML=`<div class="card shl"><small>${P.preview}</small><br><span id="pv">${shieldSVG(t,110)}</span><div><b>${D.sh.nm||''}</b></div></div><div id="sn"></div><h3>${P.shapes}</h3><div class="sgrid" id="sgrid"></div><h3>${P.emblems}</h3><div class="sgrid" id="sgrid2"></div><h3>${P.borders}</h3><div class="sgrid" id="sgrid3"></div>`;
+const grid=(id,cls)=>q('#si').insertAdjacentHTML('beforeend',`<div class="sgrid ${cls||''}" id="${id}"></div>`);
+const cell=(sel,k,id,price,prev,on,pick)=>{const has=owns(k,id,price);
+btn(sel,`${prev}<small>${on?P.inuse:has?P.use:'🪙 '+price}</small>`,()=>{if(has){pick();save();again()}else buy(k,id,price,again)},'si'+(on?' sel':''))};
+if(tab=='av'){grid('g1','c3');ST.av.forEach(([id,pr])=>cell('#g1','av',id,pr,`<span class="avb">${avatar(id)}</span>`,D.av===id,()=>{D.av=id}))}
+if(tab=='ti'){grid('g1');ST.ti.forEach(([id,pr])=>{const on=D.eq.ti=='ti:'+id;cell('#g1','ti',id,pr,`<b class="${luxP(id)?'lux':''}">🏷️ ${P.ti[id]}</b>`,on,()=>{D.eq.ti=on?null:'ti:'+id})})}
+if(tab=='fr'){grid('g1','c3');ST.fr.forEach(([id,pr])=>{const on=D.eq.fr=='fr:'+id;cell('#g1','fr',id,pr,`<span class="avb fr-${id}">${avatar(D.av)}</span>`,on,()=>{D.eq.fr=on?null:'fr:'+id})})}
+if(tab=='sh'){const t=bestTier()||3;q('#si').innerHTML=`<div class="card shl"><small>${P.preview}</small><br><span id="pv">${shieldSVG(t,110)}</span><div><b>${D.sh.nm||''}</b></div></div><div id="sn"></div><h3>${P.shapes}</h3>`;
+grid('g1','c3');q('#si').insertAdjacentHTML('beforeend',`<h3>${P.emblems}</h3>`);grid('g2','c4');q('#si').insertAdjacentHTML('beforeend',`<h3>${P.borders}</h3>`);grid('g3','c3');
 if(!D.own.includes('sn:1'))btn('#sn',`${P.snUnlock} · 🪙 ${SN_PRICE}`,()=>buy('sn','1',SN_PRICE,again),'go');
 else{q('#sn').innerHTML=`<input id="shn" maxlength="14" placeholder="${P.snName}" class="shname">`;const i=q('#shn');i.value=D.sh.nm||'';i.oninput=()=>{D.sh.nm=i.value;save();q('#pv').nextElementSibling.innerHTML=`<b>${i.value}</b>`}}
-const grid=(sel,list,k,key,draw)=>{const g=q(sel);list.forEach(([id,pr])=>{const on=D.sh[key]===id,has=owns(k,id,pr),b=document.createElement('button');b.className='si'+(on?' sel':'');
-b.innerHTML=`${draw(id)}<small>${on?P.inuse:has?P.use:'🪙 '+pr}</small>`;b.onclick=()=>{if(has){D.sh[key]=id;save();again()}else buy(k,id,pr,again)};g.appendChild(b)})};
-grid('#sgrid',ST.sp,'sp','sp',id=>shieldSVG(t,56,{...D.sh,sp:id}));
-grid('#sgrid2',ST.em,'em','em',id=>`<span style="font-size:2rem">${id}</span>`);
-grid('#sgrid3',ST.bd,'bd','bd',id=>shieldSVG(t,56,{...D.sh,bd:id}))}}
+const sg=(sel,list,k,key,draw)=>list.forEach(([id,pr])=>cell(sel,k,id,pr,draw(id),D.sh[key]===id,()=>{D.sh[key]=id}));
+sg('#g1',ST.sp,'sp','sp',id=>shieldSVG(t,52,{...D.sh,sp:id}));
+sg('#g2',ST.em,'em','em',id=>`<span style="font-size:1.8rem;line-height:1.2">${id}</span>`);
+sg('#g3',ST.bd,'bd','bd',id=>shieldSVG(t,52,{...D.sh,bd:id}))}}
 
 // ----- إضافات صفحة الحساب -----
 function accountExtras(){const P=PU(),t=bestTier();
-let h=`<button class="go" id="stb">🛒 ${P.store}</button>`;
-if(solved()>=10&&!D.bk)h+=`<div class="card" id="bkn">${P.nudge}<button class="ghost" id="bkg">${P.saveProg}</button></div>`;
-h+=`<h3>${P.shields}</h3><div class="card shl" id="shc">`;
+let h=`<h3>${P.shields}</h3><div class="card shl" id="shc">`;
 if(t){h+=`${shieldSVG(t,96)}<div><b>${D.sh.nm||''}</b></div><div class="shrow">${PRO.map(c=>{const r=D.pro.r[c.id];return r?`<span title="${P.rt[r]}">${shieldSVG(r,38)}</span>`:`<span style="opacity:.25">${shieldSVG(1,38,{...D.sh,bd:'plain',em:'？'})}</span>`}).join('')}</div>`}
 else h+=`<p>${P.noShield}</p><button class="ghost" id="gop">${P.goPro}</button>`;
 h+='</div>';$.querySelector('.stats').insertAdjacentHTML('beforebegin',h);
-q('#stb').onclick=()=>store();if(q('#bkg'))q('#bkg').onclick=backup;if(q('#gop'))q('#gop').onclick=proHome}
+if(q('#gop'))q('#gop').onclick=proHome}
 
 // ----- النسخة الاحتياطية -----
 const BK=['s','name','av','c','sfx','mus','lang','day','streak','gw','own','eq','sh','pro','bk'];
@@ -679,10 +717,69 @@ order.forEach(i=>btn('#g',c.e[i][0],()=>{const y=scrollY;if(!found.has(i)){sfx('
 [...found].reverse().forEach(i=>q('#list').insertAdjacentHTML('beforeend',`<div class="card clue">${clue(i)}</div>`));
 if(found.size==N)btn('#m',`${U().interro} ${arrow()}`,accuse,'go')}
 scene();startT()}
-const _al=applyLang;applyLang=function(){_al();if(nav.children[3])nav.children[3].lastChild.textContent=PU().tab};
+// ----- هوكي هوائي -----
+Object.assign(GT.ar,{hockey:'هوكي هوائي',hkRules:'حرّك المضرب بإصبعك وسجّل بمرمى الخصم. أول واحد يوصل لـ 7 بيفوز.'});
+Object.assign(GT.en,{hockey:'Air Hockey',hkRules:"Slide the mallet with your finger and score in your opponent's goal. First to 7 wins."});
+Object.assign(GT.ku,{hockey:'Air Hockey',hkRules:'Bi tiliya xwe bilivîne û li golê dijber gol bike. Yê ku pêşî bigihîje 7 dibe serkeftî.'});
+function hockey(level){const id=++gameId,duo=level<0,W=360,H=600,R=15,MR=30,GW=128,WIN=7,H0=1/240;
+view(`${head(G().hockey+' · '+lvName(level))}<p class="msg" id="gs"></p><canvas class="gboard hk" id="hk" width="720" height="1200"></canvas><div id="m"></div>`,()=>levels('hockey'));
+const cv=q('#hk'),x=cv.getContext('2d');x.scale(2,2);
+const pk={x:W/2,y:H/2,vx:0,vy:0},M=[{x:W/2,y:H-90,vx:0,vy:0,tx:W/2,ty:H-90,vm:2000},{x:W/2,y:90,vx:0,vy:0,tx:W/2,ty:90,vm:[210,360,560][Math.max(level,0)]}];
+const sc=[0,0];let over=false,pause=0,acc=0,last=performance.now(),thk=0;
+const AIE=[34,14,3],AIT=[.16,.09,.04];
+const score=()=>`🔴 ${sc[0]} : ${sc[1]} 🔵`,show=()=>{q('#gs').innerHTML=`<b>${score()}</b>`};show();
+const clampT=(m,i,px,py)=>{const lo=i?MR:H/2+MR,hi=i?H/2-MR:H-MR;m.tx=Math.max(MR,Math.min(W-MR,px));m.ty=Math.max(lo,Math.min(hi,py))};
+const ptr=new Map();
+const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}const [px,py]=pos(e),i=duo&&py<H/2?1:0;ptr.set(e.pointerId,i);clampT(M[i],i,px,py)};
+cv.onpointermove=e=>{if(!ptr.has(e.pointerId))return;const i=ptr.get(e.pointerId),[px,py]=pos(e);clampT(M[i],i,px,py)};
+cv.onpointerup=cv.onpointercancel=e=>ptr.delete(e.pointerId);
+const decide=()=>{const m=M[1],p=pk;let tx,ty;
+if(p.y<H/2+8&&(Math.abs(p.vy)<260||p.vy<0&&p.y>90||p.y<H/2-40&&Math.abs(p.vy)<420)&&level>=0){
+let dx=W/2-p.x,dy=H-p.y,l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;
+const bx=p.x-dx*(R+MR+14),by=p.y-dy*(R+MR+14),rx=m.x-p.x,ry=m.y-p.y,along=rx*dx+ry*dy,lat=Math.abs(rx*dy-ry*dx);
+if(p.y<MR+R+16){const sd=p.x<W/2?1:-1,sx=p.x-sd*(R+MR+10),sy=Math.max(MR,p.y-12),near=Math.hypot(rx,ry)<90;
+if(rx*sd<-(R+MR-8)&&Math.abs(m.y-sy)<22){tx=p.x+sd*40;ty=sy}else if(near&&ry>-8&&rx*sd>-(R+MR-8)){tx=p.x-sd*75;ty=p.y+55}else{tx=sx;ty=sy}}
+else if(along<-(R+MR-12)&&lat<MR){tx=p.x+dx*28;ty=p.y+dy*28}else{tx=bx;ty=Math.max(by,MR)}}
+else{const dy0=level==2&&Math.abs(p.vy)<80?110:62;ty=dy0;tx=p.x;
+if(level>=1&&p.vy<-20){const t=Math.max(0,(p.y-dy0)/-p.vy);let px=p.x+p.vx*Math.min(t,2);const lo=R,hi=W-R,w=hi-lo;px=((px-lo)%(2*w)+2*w)%(2*w);if(px>w)px=2*w-px;tx=px+lo}
+else if(level>=1)tx=W/2+(p.x-W/2)*.55}
+const e=AIE[level];clampT(m,1,tx+(Math.random()-.5)*2*e,ty+(Math.random()-.5)*e)};
+const goal=who=>{sc[who]++;sfx('clue');pause=.9;pk.vx=pk.vy=0;pk.x=-999;show();
+if(sc[who]>=WIN){over=true;if(duo){sfx('win');q('#gs').innerHTML=`<b>${score()}</b><br><b>${who?'🔵':'🔴'} 🎉</b>`}else{const res=who==0?'win':'lose';finish(res,res=='win'?[4,10,25][level]:0);q('#gs').insertAdjacentHTML('afterbegin',`<b>${score()}</b><br>`)}}};
+const step=dt=>{
+M.forEach((m,i)=>{if(!duo&&i==1&&!over&&pause<=0){thk-=dt;if(thk<=0){thk=AIT[level];decide()}}
+const dx=m.tx-m.x,dy=m.ty-m.y,d=Math.hypot(dx,dy),mv=Math.min(d,m.vm*dt);const ox=m.x,oy=m.y;if(d>1e-6){m.x+=dx/d*mv;m.y+=dy/d*mv}m.vx=(m.x-ox)/dt;m.vy=(m.y-oy)/dt});
+if(pause>0){pause-=dt;if(pause<=0&&!over){pk.x=W/2;pk.y=lastScorer==0?H*.3:H*.7;pk.vx=pk.vy=0}return}
+if(over)return;
+pk.x+=pk.vx*dt;pk.y+=pk.vy*dt;const f=Math.pow(.62,dt);pk.vx*=f;pk.vy*=f;
+if(pk.x<R){pk.x=R;pk.vx=Math.abs(pk.vx)*.93}if(pk.x>W-R){pk.x=W-R;pk.vx=-Math.abs(pk.vx)*.93}
+const inG=Math.abs(pk.x-W/2)<GW/2;
+if(pk.y<R&&!inG){pk.y=R;pk.vy=Math.abs(pk.vy)*.93}if(pk.y>H-R&&!inG){pk.y=H-R;pk.vy=-Math.abs(pk.vy)*.93}
+M.forEach(m=>{let dx=pk.x-m.x,dy=pk.y-m.y,d=Math.hypot(dx,dy);if(d<R+MR){if(d<1e-6){dx=0;dy=m===M[0]?-1:1;d=1}const nx=dx/d,ny=dy/d,qx=m.x+nx*(R+MR),qy=m.y+ny*(R+MR),g2=Math.abs(qx-W/2)<GW/2;
+if(qx<R||qx>W-R||(qy<R&&!g2)||(qy>H-R&&!g2)){pk.x=Math.max(R,Math.min(W-R,qx));pk.y=g2?qy:Math.max(R,Math.min(H-R,qy));const lo=m===M[0]?H/2+MR:MR,hi=m===M[0]?H-MR:H/2-MR;m.x=Math.max(MR,Math.min(W-MR,pk.x-nx*(R+MR)));m.y=Math.max(lo,Math.min(hi,pk.y-ny*(R+MR)));m.vx=m.vy=0;const rn=pk.vx*nx+pk.vy*ny;if(rn<0){pk.vx-=rn*nx;pk.vy-=rn*ny}}
+else{pk.x=qx;pk.y=qy;const rv=(pk.vx-m.vx)*nx+(pk.vy-m.vy)*ny;if(rv<0){pk.vx-=1.9*rv*nx;pk.vy-=1.9*rv*ny}}}});
+const s=Math.hypot(pk.vx,pk.vy);if(s<12){still+=dt;if(still>2.5){still=0;pk.vx=(W/2-pk.x)*1.4;pk.vy=(H/2-pk.y)*1.4}}else still=0;if(s>1100){pk.vx*=1100/s;pk.vy*=1100/s}
+if(pk.y<-R){lastScorer=0;goal(0)}else if(pk.y>H+R){lastScorer=1;goal(1)}};
+let lastScorer=0,still=0;
+const draw=()=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#14406b');g.addColorStop(.5,'#0c2a4a');g.addColorStop(1,'#14406b');x.fillStyle=g;x.fillRect(0,0,W,H);
+x.font='bold 150px sans-serif';x.textAlign='center';x.fillStyle='#ffffff12';x.fillText(sc[1],W/2,H/4+50);x.fillText(sc[0],W/2,H*.75+50);
+x.strokeStyle='#ffffff55';x.lineWidth=3;x.beginPath();x.moveTo(0,H/2);x.lineTo(W,H/2);x.stroke();x.beginPath();x.arc(W/2,H/2,48,0,7);x.stroke();
+x.strokeStyle='#ffffff2e';x.beginPath();x.arc(W/2,0,GW/2+16,0,Math.PI);x.stroke();x.beginPath();x.arc(W/2,H,GW/2+16,Math.PI,2*Math.PI);x.stroke();
+x.fillStyle='#5aa9ff66';x.fillRect(W/2-GW/2,0,GW,8);x.fillStyle='#e0524d66';x.fillRect(W/2-GW/2,H-8,GW,8);
+x.strokeStyle='#bcd7ff';x.lineWidth=6;x.beginPath();x.moveTo(W/2-GW/2,0);x.lineTo(0,0);x.lineTo(0,H);x.lineTo(W/2-GW/2,H);x.moveTo(W/2+GW/2,0);x.lineTo(W,0);x.lineTo(W,H);x.lineTo(W/2+GW/2,H);x.stroke();
+const mal=(m,c1,c2)=>{x.fillStyle='#0006';x.beginPath();x.arc(m.x+3,m.y+5,MR,0,7);x.fill();const r=x.createRadialGradient(m.x-8,m.y-8,4,m.x,m.y,MR);r.addColorStop(0,c1);r.addColorStop(1,c2);x.fillStyle=r;x.beginPath();x.arc(m.x,m.y,MR,0,7);x.fill();x.fillStyle='#0003';x.beginPath();x.arc(m.x,m.y,MR*.45,0,7);x.fill();x.strokeStyle='#fff6';x.lineWidth=2;x.beginPath();x.arc(m.x,m.y,MR-2,0,7);x.stroke()};
+mal(M[1],'#8cc4ff','#1c58b8');mal(M[0],'#ff8c86','#b82424');
+if(pk.x>-100){x.fillStyle='#0006';x.beginPath();x.arc(pk.x+2,pk.y+4,R,0,7);x.fill();x.fillStyle='#16181f';x.beginPath();x.arc(pk.x,pk.y,R,0,7);x.fill();x.strokeStyle='#ffd34d';x.lineWidth=2.5;x.beginPath();x.arc(pk.x,pk.y,R-3,0,7);x.stroke()}
+if(pause>0){x.globalAlpha=Math.min(1,pause*2);x.font='64px serif';x.fillText('🥅',W/2,H/2+22);x.globalAlpha=1}};
+const loop=t=>{if(!playing(id))return;const dt=Math.min(.05,(t-last)/1000);last=t;acc+=dt;while(acc>=H0){step(H0);acc-=H0}draw();requestAnimationFrame(loop)};
+window._hk={pk,M,sc,step,get over(){return over},get pause(){return pause}};
+btn('#m',G().again,()=>hockey(level),'ghost');draw();requestAnimationFrame(loop)}
+
+const _al=applyLang;applyLang=function(){_al();if(nav.children[3])nav.children[3].lastChild.textContent=PU().tab;if(nav.children[4])nav.children[4].lastChild.textContent=PU().store};
 
 nav.insertAdjacentHTML('beforeend','<button><i>☕</i><span></span></button>');
-nav.insertAdjacentHTML('beforeend','<button><i>🛡️</i><span></span></button>');btnNav(0,home);btnNav(1,account);btnNav(2,games);btnNav(3,proHome);applyLang();document.getElementById('sptitle').textContent=U().title;document.getElementById('sptag').textContent=U().tag;
+nav.insertAdjacentHTML('beforeend','<button><i>🛡️</i><span></span></button>');nav.insertAdjacentHTML('beforeend','<button><i>🛒</i><span></span></button>');btnNav(0,home);btnNav(1,account);btnNav(2,games);btnNav(3,proHome);btnNav(4,()=>store());applyLang();document.getElementById('sptitle').textContent=U().title;document.getElementById('sptag').textContent=U().tag;
 function btnNav(i,f){nav.children[i].onclick=()=>f()}
 save();
 const sp=document.getElementById('splash'),go=()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),500);home(current())};nav.hidden=true;let gone=false;const once=()=>{if(!gone){gone=true;go()}};sp.onclick=once;setTimeout(once,3000);
